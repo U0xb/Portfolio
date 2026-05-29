@@ -1596,7 +1596,22 @@ body::before {
     padding: 0 1.25rem;
   }
 
-  /* Mobile : passage en colonne, image au-dessus du contenu */
+  /* Mobile : annule le carousel tablette, empilement vertical */
+  .projects .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding: 0;
+    gap: 1rem;
+  }
+
+  .projects .card {
+    flex: none;
+    width: 100%;
+    scroll-snap-align: none;
+  }
+
   .grid {
     gap: 1rem;
   }
@@ -1627,6 +1642,33 @@ body::before {
   .skills-grid {
     gap: 0.75rem;
     grid-template-columns: repeat(3, 1fr);
+    padding-bottom: 0;
+  }
+
+  .skill {
+    height: auto;
+    padding: 1.25rem 0.75rem;
+  }
+
+  /* Descriptions compétences : tooltip → texte statique sur mobile */
+  .skill-description {
+    position: static;
+    transform: none;
+    width: auto;
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0.3rem 0 0;
+    font-size: 0.72rem;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    text-align: center;
+  }
+
+  .skill-description::after {
+    display: none;
   }
 
   .skill {
@@ -1727,7 +1769,8 @@ body::before {
   }
 
   .card {
-    flex: 0 0 min(90vw, 300px);
+    flex: none;
+    width: 100%;
   }
 
   .skills-grid {
