@@ -3,680 +3,467 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redouane Saraoui - Portfolio</title>
-
-    <!-- Préconnexions pour accélérer les ressources externes -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://bhfastbtpfqqggaukxmo.supabase.co">
-
-    <!-- Google Fonts (hors CSS pour casser la chaîne bloquante) -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
-    <meta name="description" content="Portfolio de Redouane Saraoui, étudiant BTS SIO et alternant Administrateur Systèmes & Réseaux chez GetCaas. ">
+    <title>r.saraoui · Informaticien indépendant à Rouen</title>
+    <meta name="description" content="Dépannage PC et serveurs, configuration réseau (routeurs, switchs, pare-feu), Active Directory, maintenance et sites web à Rouen. Pour les particuliers et les professionnels, sur place ou à distance.">
     <link rel="canonical" href="https://redouane.saraoui.fr/">
 
+    <!-- Thème appliqué avant le rendu pour éviter le flash -->
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap">
+
     <!-- Open Graph -->
-    <meta property="og:title" content="Redouane Saraoui - Portfolio">
-    <meta property="og:description" content="Portfolio de Redouane Saraoui, étudiant BTS SIO et alternant Administrateur Systèmes & Réseaux chez GetCaas. ">
+    <meta property="og:title" content="r.saraoui · Informaticien indépendant à Rouen">
+    <meta property="og:description" content="Dépannage, réseaux, serveurs et sites web pour les particuliers et les professionnels. Sur place ou à distance.">
     <meta property="og:url" content="https://redouane.saraoui.fr/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:image" content="https://redouane.saraoui.fr/banner.png">
-
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Redouane Saraoui - Portfolio">
-    <meta name="twitter:description" content="Portfolio de Redouane Saraoui, étudiant BTS SIO et alternant Administrateur Systèmes & Réseaux chez GetCaas.">
+    <meta name="twitter:title" content="r.saraoui · Informaticien indépendant à Rouen">
+    <meta name="twitter:description" content="Dépannage, réseaux, serveurs et sites web pour les particuliers et les professionnels.">
     <meta name="twitter:image" content="https://redouane.saraoui.fr/banner.png">
 
-    <!-- Données structurées -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Redouane Saraoui",
-      "jobTitle": "Administrateur Systèmes & Réseaux",
+      "@type": "ProfessionalService",
+      "name": "r.saraoui",
+      "description": "Informaticien indépendant : dépannage PC et serveurs, configuration réseau, Active Directory, maintenance informatique, cybersécurité et création de sites web.",
       "url": "https://redouane.saraoui.fr",
       "email": "redouane@saraoui.fr",
-      "knowsAbout": ["Windows Server", "Linux", "Active Directory", "Réseaux", "Sécurité informatique", "BTS SIO"],
-      "sameAs": [
-        "https://www.linkedin.com/in/redouane-saraoui/",
-        "https://github.com/U0xb"
-      ]
+      "image": "https://redouane.saraoui.fr/banner.png",
+      "founder": { "@type": "Person", "name": "Redouane Saraoui" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Rouen", "addressRegion": "Normandie", "addressCountry": "FR" },
+      "areaServed": [{ "@type": "City", "name": "Rouen" }, { "@type": "AdministrativeArea", "name": "Métropole Rouen Normandie" }],
+      "knowsAbout": ["Dépannage informatique", "Réseaux", "Pare-feu", "Active Directory", "Windows Server", "Linux", "Docker", "Création de sites web"],
+      "sameAs": ["https://www.linkedin.com/in/redouane-saraoui/", "https://github.com/U0xb"]
     }
     </script>
 
-    <meta name="theme-color" content="#080c14" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#f0f2f5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f1622" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="styles.css?v=6">
+    <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
 
-    <!-- Loading screen -->
-    <div id="page-loader">
-        <div class="loader-inner">
-            <span class="loader-brand">r.<span>saraoui</span></span>
-            <div class="loader-bar"><div class="loader-bar-fill"></div></div>
-        </div>
-    </div>
-
-    <!-- Header -->
     <header class="site-header">
-        <div class="header-inner container">
-            <a href="#" class="brand">r.<span>saraoui</span></a>
-            <button class="nav-toggle" aria-label="Basculer le menu" aria-expanded="false">
-                <span class="nav-bar"></span>
-                <span class="nav-bar"></span>
-                <span class="nav-bar"></span>
-            </button>
-            <nav class="site-nav" aria-label="Navigation principale">
+        <div class="container header-inner">
+            <a href="#top" class="brand" aria-label="r.saraoui, retour en haut">r<span class="brand-dot">.</span>saraoui</a>
+            <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+                <a href="#services">Services</a>
+                <a href="#methode">Méthode</a>
+                <a href="#realisations">Réalisations</a>
                 <a href="#a-propos">À propos</a>
-                <a href="#experience">Expérience</a>
-                <a href="#formation">Formation</a>
-                <a href="#projets">Projets</a>
-                <a href="#competences">Compétences</a>
-                <a href="#veille">Veille tech</a>
-                <a href="#contact">Contact</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact" class="nav-cta btn btn-primary">Demander un devis</a>
             </nav>
+            <div class="header-tools">
+                <button class="theme-toggle" type="button" aria-label="Passer au thème sombre">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </header>
 
+    <main id="main">
 
-    <main>
+        <!-- HERO -->
+        <section class="hero" id="top">
+            <div class="container hero-inner">
+                <div class="hero-text">
+                    <p class="kicker">Informaticien indépendant · Rouen</p>
+                    <h1>Votre informatique entre de bonnes mains.</h1>
+                    <p class="lead">Dépannage, réseaux, serveurs et sites web pour les particuliers et les entreprises de la métropole rouennaise. Je vous explique ce que je fais, sans jargon.</p>
+                    <div class="btn-row">
+                        <a href="#contact" class="btn btn-primary">Demander un devis gratuit</a>
+                        <a href="#services" class="btn btn-ghost">Voir les services</a>
+                    </div>
+                </div>
+                <ul class="hero-facts" aria-label="En bref">
+                    <li><strong>BTS SIO option SISR</strong><span>Diplômé en 2026</span></li>
+                    <li><strong>Bachelor AIS, option DevOps</strong><span>En cours à IRIS Mediaschool Rouen</span></li>
+                    <li><strong>Administrateur systèmes et réseaux</strong><span>En alternance chez GetCaaS depuis 2025</span></li>
+                    <li><strong>Sur place ou à distance</strong><span>Rouen, sa métropole et au-delà selon le projet</span></li>
+                </ul>
+            </div>
+        </section>
 
-    <!-- Hero -->
-    <section class="hero" id="hero">
-        <div class="container">
-            <div class="hero-content">
-                <p class="eyebrow" data-reveal>Bonjour</p>
-                <h1 class="title" data-reveal>
-                    <span class="accent" id="heroTitle"><!-- BUILD:heroTitle:START -->
-Bienvenue sur mon site !
-<!-- BUILD:heroTitle:END --></span>
-                </h1>
-                <p class="subtitle" data-reveal id="heroSubtitle"><!-- BUILD:heroSubtitle:START -->
-Actuellement étudiant en BTS SIO à IRIS Mediaschool (Rouen) et alternant chez GetCaaS. Passionné de réseaux, systèmes et développement, je souhaite me spécialiser en systèmes et réseaux.
-<!-- BUILD:heroSubtitle:END --></p>
-                <div class="cta" data-reveal>
-                    <a href="#competences" class="btn primary">Voir mes compétences →</a>
-                    <a href="#contact" class="btn ghost">Me contacter</a>
+        <!-- SERVICES -->
+        <section class="section" id="services">
+            <div class="container">
+                <header class="section-head">
+                    <p class="kicker">Services</p>
+                    <h2>Ce que je peux faire pour vous</h2>
+                    <p>Le devis est toujours gratuit. Les prix affichés sont indicatifs : je vous confirme le tarif exact avant toute intervention.</p>
+                </header>
+
+                <div class="audience">
+                    <h3 class="audience-title">Pour les particuliers</h3>
+                    <div class="cards cards-3">
+                        <article class="card">
+                            <h4>Dépannage PC</h4>
+                            <p>Ordinateur lent, virus, écran bleu, Windows qui ne démarre plus, logiciel qui plante. Je diagnostique et je corrige.</p>
+                            <ul class="checks">
+                                <li>À distance ou à domicile</li>
+                                <li>Nettoyage des logiciels malveillants</li>
+                                <li>Diagnostic matériel (sans remplacement de pièces)</li>
+                            </ul>
+                            <p class="price">À distance <strong>35 €/h</strong> · À domicile <strong>45 €/h</strong></p>
+                        </article>
+                        <article class="card">
+                            <h4>Installation et sauvegarde</h4>
+                            <p>Réinstallation propre de Windows ou Linux, transfert de vos fichiers, logiciels essentiels et sauvegarde automatique.</p>
+                            <ul class="checks">
+                                <li>Mise en service d'un nouveau PC</li>
+                                <li>Récupération de données (logicielle)</li>
+                                <li>Sauvegarde sur disque externe ou cloud</li>
+                            </ul>
+                            <p class="price">Forfait à partir de <strong>70 €</strong></p>
+                        </article>
+                        <article class="card">
+                            <h4>Wi-Fi et réseau à la maison</h4>
+                            <p>Wi-Fi qui ne passe pas dans certaines pièces, box mal configurée, imprimante introuvable, NAS familial à installer.</p>
+                            <ul class="checks">
+                                <li>Box, répéteurs et Wi-Fi maillé</li>
+                                <li>Imprimantes et périphériques</li>
+                                <li>Contrôle parental</li>
+                            </ul>
+                            <p class="price">À partir de <strong>60 €</strong></p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="audience">
+                    <h3 class="audience-title">Pour les professionnels</h3>
+                    <div class="cards cards-3">
+                        <article class="card">
+                            <h4>Réseau et pare-feu</h4>
+                            <p>Conception et configuration de votre réseau : routeurs, switchs, segmentation en VLAN, pare-feu, VPN et Wi-Fi professionnel.</p>
+                            <ul class="checks">
+                                <li>pfSense, OPNsense</li>
+                                <li>VLAN, DMZ, règles de filtrage</li>
+                                <li>Accès à distance sécurisé (VPN)</li>
+                            </ul>
+                            <p class="price">Sur devis</p>
+                        </article>
+                        <article class="card">
+                            <h4>Serveurs et Active Directory</h4>
+                            <p>Installation et configuration de vos serveurs Windows et Linux, gestion centralisée des utilisateurs et des droits.</p>
+                            <ul class="checks">
+                                <li>Active Directory, DNS, DHCP, GPO</li>
+                                <li>Partage de fichiers et droits d'accès</li>
+                                <li>Virtualisation (VMware, ESXi)</li>
+                            </ul>
+                            <p class="price">Sur devis</p>
+                        </article>
+                        <article class="card">
+                            <h4>Maintenance et supervision</h4>
+                            <p>Un contrat mensuel pour que votre informatique reste à jour, surveillée et sauvegardée, avec un interlocuteur unique.</p>
+                            <ul class="checks">
+                                <li>Mises à jour et suivi du parc</li>
+                                <li>Supervision et alertes</li>
+                                <li>Support prioritaire</li>
+                            </ul>
+                            <p class="price">À partir de <strong>35 €/poste/mois</strong></p>
+                        </article>
+                        <article class="card">
+                            <h4>Cybersécurité</h4>
+                            <p>Un état des lieux de votre sécurité et des mesures concrètes, adaptées à la taille de votre entreprise.</p>
+                            <ul class="checks">
+                                <li>Audit des accès et des sauvegardes</li>
+                                <li>MFA et gestionnaire de mots de passe</li>
+                                <li>Sensibilisation de vos équipes</li>
+                            </ul>
+                            <p class="price">Audit à partir de <strong>300 €</strong></p>
+                        </article>
+                        <article class="card">
+                            <h4>Microsoft 365 et messagerie</h4>
+                            <p>Mise en place de Microsoft 365, adresses e-mail à votre nom de domaine, migration de vos anciennes boîtes.</p>
+                            <ul class="checks">
+                                <li>Nom de domaine et DNS</li>
+                                <li>SPF, DKIM et DMARC contre l'usurpation</li>
+                                <li>Migration des e-mails</li>
+                            </ul>
+                            <p class="price">Sur devis</p>
+                        </article>
+                        <article class="card">
+                            <h4>DevOps et déploiement</h4>
+                            <p>Conteneurisation, automatisation et mise en production de vos applications, de façon fiable et reproductible.</p>
+                            <ul class="checks">
+                                <li>Docker et Docker Compose</li>
+                                <li>Pipelines CI/CD</li>
+                                <li>Hébergement et supervision</li>
+                            </ul>
+                            <p class="price">Sur devis</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="audience">
+                    <h3 class="audience-title">Pour tout le monde</h3>
+                    <article class="card card-wide">
+                        <div class="card-wide-text">
+                            <h4>Création de sites web</h4>
+                            <p>Un site clair, rapide et adapté au mobile pour présenter votre activité, votre commerce ou votre projet. Je m'occupe aussi du nom de domaine, de l'hébergement et des mises à jour, pour que vous n'ayez rien à gérer.</p>
+                        </div>
+                        <dl class="price-list">
+                            <div><dt>Site vitrine</dt><dd>à partir de <strong>500 €</strong></dd></div>
+                            <div><dt>Hébergement et maintenance</dt><dd>à partir de <strong>20 €/mois</strong></dd></div>
+                        </dl>
+                    </article>
+                </div>
+
+                <p class="fine-print">Micro-entreprise : TVA non applicable, art. 293 B du CGI. Frais de déplacement possibles au-delà de la métropole de Rouen, toujours annoncés dans le devis.</p>
+            </div>
+        </section>
+
+        <!-- MÉTHODE -->
+        <section class="section section-alt" id="methode">
+            <div class="container">
+                <header class="section-head">
+                    <p class="kicker">Méthode</p>
+                    <h2>Comment ça se passe</h2>
+                </header>
+                <ol class="steps">
+                    <li>
+                        <h3>Vous me contactez</h3>
+                        <p>Par le formulaire ou par e-mail. Décrivez votre problème ou votre projet avec vos mots.</p>
+                    </li>
+                    <li>
+                        <h3>Diagnostic et devis</h3>
+                        <p>Je fais le point avec vous et je vous envoie un devis clair et gratuit. Rien n'est engagé avant votre accord.</p>
+                    </li>
+                    <li>
+                        <h3>Intervention</h3>
+                        <p>À distance quand c'est possible, sur place quand c'est nécessaire. Je vous explique chaque étape.</p>
+                    </li>
+                    <li>
+                        <h3>Compte rendu et suivi</h3>
+                        <p>Vous recevez un résumé de ce qui a été fait, et je reste disponible si un souci réapparaît.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- RÉALISATIONS -->
+        <section class="section" id="realisations">
+            <div class="container">
+                <header class="section-head">
+                    <p class="kicker">Réalisations</p>
+                    <h2>Des exemples de ce que j'ai mis en place</h2>
+                    <p>Des projets menés en entreprise pendant mon alternance ou pendant ma formation, sur des infrastructures complètes.</p>
+                </header>
+                <div class="cards cards-2">
+                    <article class="case">
+                        <p class="case-context">En entreprise</p>
+                        <h3>Serveur de gestion de parc et de tickets</h3>
+                        <p>Installation d'un serveur GLPI sur Rocky Linux (hébergé sur VMware ESXi) pour centraliser les demandes des utilisateurs et l'inventaire du matériel. Accès sécurisé en HTTPS, création automatique des tickets à partir des e-mails Microsoft 365, profils et entités séparés par établissement.</p>
+                        <p class="case-result">Résultat : des demandes tracées et des délais de réponse mesurables.</p>
+                        <ul class="tags"><li>GLPI</li><li>Rocky Linux</li><li>ESXi</li><li>Microsoft 365</li></ul>
+                    </article>
+                    <article class="case">
+                        <p class="case-context">En entreprise</p>
+                        <h3>Sécurisation des accès et du parc</h3>
+                        <p>Déploiement de Passbolt, un gestionnaire de mots de passe d'équipe chiffré de bout en bout, avec authentification à deux facteurs. Maintenance du parc et migration de l'antivirus WithSecure sur les postes et les serveurs.</p>
+                        <p class="case-result">Résultat : des mots de passe partagés en sécurité et un parc protégé et à jour.</p>
+                        <ul class="tags"><li>Passbolt</li><li>MFA</li><li>WithSecure</li></ul>
+                    </article>
+                    <article class="case">
+                        <p class="case-context">Projet de formation</p>
+                        <h3>Infrastructure réseau sécurisée multi-sites</h3>
+                        <p>Réseau segmenté en trois zones (LAN, DMZ, agence) avec un pare-feu pfSense. Active Directory pour 20 utilisateurs avec 5 stratégies de groupe, contrôleur de domaine en lecture seule pour l'agence distante, et serveur web conteneurisé isolé en DMZ avec un double filtrage.</p>
+                        <p class="case-result">Ce que ça montre : la conception d'un réseau d'entreprise complet, du pare-feu aux postes.</p>
+                        <ul class="tags"><li>pfSense</li><li>Active Directory</li><li>Windows Server</li><li>Nginx</li></ul>
+                    </article>
+                    <article class="case">
+                        <p class="case-context">Projet de formation</p>
+                        <h3>Supervision complète sous Docker</h3>
+                        <p>Déploiement d'une pile de supervision sur un environnement Windows Server et Debian : tableaux de bord en temps réel, alertes automatiques, centralisation des journaux, et création automatique d'un ticket GLPI quand un service tombe.</p>
+                        <p class="case-result">Ce que ça montre : détecter une panne avant que les utilisateurs ne s'en rendent compte.</p>
+                        <ul class="tags"><li>Docker</li><li>Grafana</li><li>Prometheus</li><li>Zabbix</li><li>Uptime Kuma</li></ul>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-
-    <!-- About -->
-    <section class="section about" id="a-propos">
-        <div class="container">
-            <div class="about-grid" data-reveal>
-                <div class="avatar" id="aboutAvatar">
-                    <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="60" cy="40" r="26" fill="#1e2d45"/>
-                        <circle cx="60" cy="40" r="22" fill="#253550"/>
-                        <ellipse cx="60" cy="42" rx="14" ry="16" fill="#f5c5a3"/>
-                        <path d="M46 36 Q60 18 74 36 Q72 26 60 22 Q48 26 46 36Z" fill="#2c1a0e"/>
-                        <circle cx="54" cy="40" r="2" fill="#1a1a2e"/>
-                        <circle cx="66" cy="40" r="2" fill="#1a1a2e"/>
-                        <path d="M54 48 Q60 53 66 48" stroke="#c47a5a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-                        <path d="M36 90 Q36 70 60 68 Q84 70 84 90" fill="#ff6a00"/>
-                        <rect x="40" y="84" width="40" height="26" rx="3" fill="#1e2d45" stroke="#ff6a00" stroke-width="1.5"/>
-                        <rect x="43" y="87" width="34" height="18" rx="1" fill="#0d1420"/>
-                        <rect x="46" y="90" width="12" height="1.5" rx="1" fill="#ff6a00" opacity=".8"/>
-                        <rect x="46" y="93" width="20" height="1.5" rx="1" fill="#ff9a3c" opacity=".6"/>
-                        <rect x="46" y="96" width="16" height="1.5" rx="1" fill="#ff6a00" opacity=".5"/>
-                        <rect x="46" y="99" width="22" height="1.5" rx="1" fill="#ff9a3c" opacity=".4"/>
-                        <rect x="34" y="110" width="52" height="4" rx="2" fill="#1e2d45" stroke="#ff6a00" stroke-width="1"/>
-                    </svg>
-                </div>
+        <!-- À PROPOS -->
+        <section class="section section-alt" id="a-propos">
+            <div class="container about">
+                <figure class="about-photo">
+                    <img src="photo-redouane.jpg" alt="Redouane Saraoui, en chemise blanche, appuyé à une balustrade en pierre" width="720" height="900" loading="lazy" decoding="async">
+                </figure>
                 <div class="about-text">
-                    <p class="eyebrow">// À propos</p>
-                    <h2>Qui suis-<span class="accent">je</span> ?</h2>
-                    <div id="aboutDescription"><!-- BUILD:aboutDescription:START -->
-Alternant en BTS SIO à l’IRIS Mediaschool Rouen, je me forme dans les domaines des systèmes, des réseaux et du développement. Actuellement en alternance chez GetCaaS en tant qu’Administrateur Systèmes et Réseaux, je mets en pratique mes compétences sur des infrastructures techniques concrètes.
-
-Passionné d’informatique, je participe au support, à l’administration et à la sécurisation des accès, tout en contribuant à l’automatisation des procédures. Curieux, rigoureux et autonome, j’aime comprendre les systèmes en profondeur afin de les rendre plus fiables, sécurisés et performants.
-
-Motivé par les défis techniques, je souhaite continuer à développer mes compétences et contribuer activement à la réussite des projets numériques.
-<!-- BUILD:aboutDescription:END --></div>
-                    <ul class="tags" id="aboutTags"><!-- BUILD:aboutTags:START -->
-<li>Administration système</li><li>Support IT</li><li>Développement web</li><li>Administration réseau</li>
-<!-- BUILD:aboutTags:END --></ul>
+                    <p class="kicker">À propos</p>
+                    <h2>Redouane Saraoui</h2>
+                    <p>Depuis 2025, je suis administrateur systèmes et réseaux en alternance chez GetCaaS. J'y gère le support des utilisateurs, la sécurisation des accès et la mise en place de nouveaux services.</p>
+                    <p>Après mon BTS SIO option SISR, je poursuis en Bachelor AIS option DevOps à IRIS Mediaschool Rouen. Avec r.saraoui, je mets ces compétences au service des particuliers et des petites entreprises, avec une règle simple : un travail propre, expliqué clairement, au juste prix.</p>
+                    <ul class="milestones">
+                        <li><strong>BTS SIO SISR</strong><span>Diplômé en 2026</span></li>
+                        <li><strong>Bachelor AIS DevOps</strong><span>En cours, IRIS Mediaschool Rouen</span></li>
+                        <li><strong>Alternance chez GetCaaS</strong><span>Administrateur systèmes et réseaux depuis 2025</span></li>
+                    </ul>
+                    <ul class="tags tags-tech" aria-label="Technologies utilisées">
+                        <li>Windows Server</li><li>Active Directory</li><li>Linux</li><li>pfSense</li><li>VMware ESXi</li><li>Docker</li><li>Grafana</li><li>GLPI</li><li>Microsoft 365</li><li>HTML, CSS, JavaScript</li>
+                    </ul>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-
-    <!-- Experience -->
-    <section class="section section-alt" id="experience">
-        <div class="container">
-            <div class="section-head" data-reveal>
-                <p class="eyebrow">// Expérience</p>
-                <h2>Mon <span class="accent">parcours</span></h2>
-            </div>
-            <div id="experienceTimeline" data-reveal>
-<!-- BUILD:experienceTimeline:START -->
-
-    <div class="exp-card">
-        <div class="exp-header">
-            <div>
-                <div class="exp-company">GetCaaS</div>
-                <div class="exp-role">Administrateur réseau et systèmes</div>
-            </div>
-            <div class="exp-date">Septembre 2025 – En cours</div>
-        </div>
-        <p class="exp-desc">Support utilisateurs (N1/N2), diagnostic et résolution, création d'un système de gestion de tickets, amélioration de la traçabilité et des temps de réponse, création d'un gestionnaire de mots de passe sur une instance cloud.</p>
-    </div>
-    <div class="exp-card">
-        <div class="exp-header">
-            <div>
-                <div class="exp-company">GetCaaS</div>
-                <div class="exp-role">Administrateur réseau et systèmes</div>
-            </div>
-            <div class="exp-date">Juillet 2025 – Août 2025</div>
-        </div>
-        <p class="exp-desc">Immersion DSI, montée en compétences en admin système &amp; réseau.</p>
-    </div>
-    <div class="exp-card">
-        <div class="exp-header">
-            <div>
-                <div class="exp-company">Nouvelle Attitude</div>
-                <div class="exp-role">Manutentionnaire</div>
-            </div>
-            <div class="exp-date">Janvier 2025 - Juillet 2025</div>
-        </div>
-        <p class="exp-desc">Déchargement ou chargement  de camions.</p>
-    </div>
-    <div class="exp-card">
-        <div class="exp-header">
-            <div>
-                <div class="exp-company">Carrefour</div>
-                <div class="exp-role">Assistant du chef de rayon</div>
-            </div>
-            <div class="exp-date">2024</div>
-        </div>
-        <p class="exp-desc">Mise en rayon.</p>
-    </div>
-<!-- BUILD:experienceTimeline:END -->
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Education -->
-    <section class="section" id="formation">
-        <div class="container">
-            <div class="section-head" data-reveal>
-                <p class="eyebrow">// Formation</p>
-                <h2>Mes <span class="accent">formations</span></h2>
-            </div>
-            <div class="formation-grid" id="educationTimeline" data-reveal>
-<!-- BUILD:educationTimeline:START -->
-
-    <div class="form-card">
-        <div class="form-year">Septembre 2020 – Juillet 2021</div>
-        <h3>Brevet d'Initiation Aéronautique</h3>
-        <p>Lycée Marcel Sembat</p>
-        <p>Science et technologie aéronautique / aérospatiale / aviation.</p>
-    </div>
-    <div class="form-card">
-        <div class="form-year">Septembre 2020 – Juillet 2022</div>
-        <h3>Baccalauréat STI2D</h3>
-        <p>Lycée Marcel Sembat</p>
-        <p>Informatique.</p>
-    </div>
-    <div class="form-card">
-        <div class="form-year">Septembre 2022 – Juillet 2024</div>
-        <h3>CPGE TSI</h3>
-        <p>Lycée Marcel Sembat</p>
-        <p>Technologie informatique / systèmes informatiques.</p>
-    </div>
-    <div class="form-card">
-        <div class="form-year">Octobre 2024 – Juillet 2026</div>
-        <h3>BTS SIO</h3>
-        <p>IRIS - École supérieure d'informatique</p>
-        <p>Informatique, services aux organisations.</p>
-    </div>
-<!-- BUILD:educationTimeline:END -->
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Projects -->
-    <section class="section section-alt" id="projets">
-        <div class="container">
-            <div class="section-head" data-reveal>
-                <p class="eyebrow">// Projets</p>
-                <h2>Mes <span class="accent">réalisations</span></h2>
-            </div>
-            <div class="grid" id="projectsGrid" data-reveal>
-<!-- BUILD:projectsGrid:START -->
-
-    <article class="card">
-        <div class="card-link">
-            <div class="card-media">
-                <img src="https://bhfastbtpfqqggaukxmo.supabase.co/storage/v1/object/public/project-images/1778052622315-E6-Projet.png" alt="Déploiement d'une infrastructure de supervision complète sous Docker" class="card-media-img"><div class="card-media-overlay"><button type="button" class="card-media-btn" data-lightbox-src="https://bhfastbtpfqqggaukxmo.supabase.co/storage/v1/object/public/project-images/1778052622315-E6-Projet.png" data-lightbox-alt="Déploiement d'une infrastructure de supervision complète sous Docker"><svg class="card-media-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Aperçu</button></div>
-            </div>
-            <div class="card-body">
-                <h3>Déploiement d'une infrastructure de supervision complète sous Docker</h3>
-                <p class="card-description">Déploiement d'une stack de supervision multi-outils (Prometheus, Grafana, Zabbix, GLPI, Loki, Uptime Kuma) via Docker Compose sur un environnement virtualisé hétérogène (Windows Server 2022 + Debian 12). Mise en place de dashboards temps réel, d'alertes automatiques et d'une intégration ITSM avec création de tickets d'incident via webhook</p>
-                <div class="card-tags"><span class="pill">Docker</span><span class="pill">Prometheus</span><span class="pill">Grafana</span><span class="pill">GLPI</span><span class="pill">Zabbix</span></div>
-                <div class="card-bts-comps"><span class="bts-pill" title="C1 — Gérer le patrimoine informatique"><span class="bts-pill-num">C1</span><span class="bts-pill-label">Gérer le patrimoine informatique</span></span><span class="bts-pill" title="C2 — Répondre aux incidents et demandes"><span class="bts-pill-num">C2</span><span class="bts-pill-label">Répondre aux incidents et demandes</span></span><span class="bts-pill" title="C4 — Travailler en mode projet"><span class="bts-pill-num">C4</span><span class="bts-pill-label">Travailler en mode projet</span></span><span class="bts-pill" title="C5 — Mettre à disposition un service informatique"><span class="bts-pill-num">C5</span><span class="bts-pill-label">Mettre à disposition un service informatique</span></span><span class="bts-pill" title="C6 — Organiser son développement professionnel"><span class="bts-pill-num">C6</span><span class="bts-pill-label">Organiser son développement professionnel</span></span></div>
-                <a class="card-cta" href="https://bhfastbtpfqqggaukxmo.supabase.co/storage/v1/object/public/project-pdfs/1778158762316-Documentation-technique_Deploiement-d-une-infrastructure-de-supervision-complete.pdf" target="_blank" rel="noopener">Voir le projet <span aria-hidden="true">→</span></a>
-            </div>
-        </div>
-    </article>
-    <article class="card">
-        <div class="card-link">
-            <div class="card-media">
-                <img src="https://bhfastbtpfqqggaukxmo.supabase.co/storage/v1/object/public/project-images/1778486347302-Schema-architecture.png" alt="Déploiement d'une infrastructure réseau sécurisée multi-zones" class="card-media-img"><div class="card-media-overlay"><button type="button" class="card-media-btn" data-lightbox-src="https://bhfastbtpfqqggaukxmo.supabase.co/storage/v1/object/public/project-images/1778486347302-Schema-architecture.png" data-lightbox-alt="Déploiement d'une infrastructure réseau sécurisée multi-zones"><svg class="card-media-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Aperçu</button></div>
-            </div>
-            <div class="card-body">
-                <h3>Déploiement d'une infrastructure réseau sécurisée multi-zones</h3>
-                <p class="card-description">Conception et déploiement d'une infrastructure réseau sécurisée sur VMware Workstation. La segmentation réseau est faite avec pfSense CE 2.7 (LAN / DMZ / AGENCE), un Active Directory complet avec 20 utilisateurs, 5 GPO et stratégie AGDLP, un RODC en agence distante configuré en PowerShell Core, et un service web Nginx + PHP-FPM conteneurisé en DMZ avec double filtrage pfSense + UFW.</p>
-                <div class="card-tags"><span class="pill">Windows Server</span><span class="pill">PfSense</span><span class="pill">Active Directory</span><span class="pill">VMware</span><span class="pill">RODC</span></div>
-                <div class="card-bts-comps"><span class="bts-pill" title="C1 — Gérer le patrimoine informatique"><span class="bts-pill-num">C1</span><span class="bts-pill-label">Gérer le patrimoine informatique</span></span><span class="bts-pill" title="C5 — Mettre à disposition un service informatique"><span class="bts-pill-num">C5</span><span class="bts-pill-label">Mettre à disposition un service informatique</span></span></div>
-                <a class="card-cta" href="https://bhfastbtpfqqggaukxmo.supabase.co/storage/v1/object/public/project-pdfs/1778486366352-Documentation_Technique_Deploiement-d-une-infrastructure-reseau-securisee-multi-.pdf" target="_blank" rel="noopener">Voir le projet <span aria-hidden="true">→</span></a>
-            </div>
-        </div>
-    </article>
-    <article class="card">
-        <div class="card-link">
-            <div class="card-media">
-                <img src="https://bhfastbtpfqqggaukxmo.supabase.co/storage/v1/object/public/project-images/1778051091219-GLPI2.drawio.png" alt="Déploiement d’un serveur GLPI " class="card-media-img"><div class="card-media-overlay"><button type="button" class="card-media-btn" data-lightbox-src="https://bhfastbtpfqqggaukxmo.supabase.co/storage/v1/object/public/project-images/1778051091219-GLPI2.drawio.png" data-lightbox-alt="Déploiement d’un serveur GLPI "><svg class="card-media-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Aperçu</button></div>
-            </div>
-            <div class="card-body">
-                <h3>Déploiement d’un serveur GLPI </h3>
-                <p class="card-description">Le projet consiste à installer et configurer un serveur GLPI sur une VM Rocky Linux 10 hébergée sur ESXi afin de gérer les tickets, le parc informatique et les demandes utilisateurs.
-Le serveur est sécurisé en HTTPS avec un certificat auto-signé et relié à Exchange / Microsoft 365 pour la collecte automatique des mails.
-Des profils et entités différents ont aussi été configurés selon les établissements. </p>
-                <div class="card-tags"><span class="pill">Rocky Linux</span><span class="pill">PHP</span><span class="pill">MariaDB</span><span class="pill">HTTPS</span><span class="pill">Active Directory</span><span class="pill">ESXi</span><span class="pill">Exchange</span></div>
-                <div class="card-bts-comps"><span class="bts-pill" title="C1 — Gérer le patrimoine informatique"><span class="bts-pill-num">C1</span><span class="bts-pill-label">Gérer le patrimoine informatique</span></span><span class="bts-pill" title="C2 — Répondre aux incidents et demandes"><span class="bts-pill-num">C2</span><span class="bts-pill-label">Répondre aux incidents et demandes</span></span><span class="bts-pill" title="C4 — Travailler en mode projet"><span class="bts-pill-num">C4</span><span class="bts-pill-label">Travailler en mode projet</span></span><span class="bts-pill" title="C5 — Mettre à disposition un service informatique"><span class="bts-pill-num">C5</span><span class="bts-pill-label">Mettre à disposition un service informatique</span></span><span class="bts-pill" title="C6 — Organiser son développement professionnel"><span class="bts-pill-num">C6</span><span class="bts-pill-label">Organiser son développement professionnel</span></span></div>
-                <a class="card-cta" href="https://bhfastbtpfqqggaukxmo.supabase.co/storage/v1/object/public/project-pdfs/1778062247885-documentation_projet_GLPI.pdf" target="_blank" rel="noopener">Voir le projet <span aria-hidden="true">→</span></a>
-            </div>
-        </div>
-    </article>
-    <article class="card">
-        <div class="card-link">
-            <div class="card-media">
-                <img src="https://bhfastbtpfqqggaukxmo.supabase.co/storage/v1/object/public/project-images/1778068850805-WithSecure_Logo.svg.png" alt="Maintenance du parc informatique avec WithSecure" class="card-media-img"><div class="card-media-overlay"><button type="button" class="card-media-btn" data-lightbox-src="https://bhfastbtpfqqggaukxmo.supabase.co/storage/v1/object/public/project-images/1778068850805-WithSecure_Logo.svg.png" data-lightbox-alt="Maintenance du parc informatique avec WithSecure"><svg class="card-media-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>Aperçu</button></div>
-            </div>
-            <div class="card-body">
-                <h3>Maintenance du parc informatique avec WithSecure</h3>
-                <p class="card-description">Dans le cadre de l’alternance en tant qu’apprenti administrateur systèmes et réseaux, cette mission portait sur la maintenance préventive et corrective du parc informatique de l’entreprise. L’objectif principal était d’assurer un niveau de sécurité satisfaisant tout en maintenant la disponibilité des postes de travail et des serveurs.</p>
-                <div class="card-tags"><span class="pill">Antivirus</span><span class="pill">Migration</span><span class="pill">Mise à jour</span><span class="pill">Supervision</span></div>
-                <div class="card-bts-comps"><span class="bts-pill" title="C1 — Gérer le patrimoine informatique"><span class="bts-pill-num">C1</span><span class="bts-pill-label">Gérer le patrimoine informatique</span></span><span class="bts-pill" title="C2 — Répondre aux incidents et demandes"><span class="bts-pill-num">C2</span><span class="bts-pill-label">Répondre aux incidents et demandes</span></span><span class="bts-pill" title="C4 — Travailler en mode projet"><span class="bts-pill-num">C4</span><span class="bts-pill-label">Travailler en mode projet</span></span></div>
-                <a class="card-cta" href="https://bhfastbtpfqqggaukxmo.supabase.co/storage/v1/object/public/project-pdfs/1778068864088-maintenance_withsecure_restylee.pdf" target="_blank" rel="noopener">Voir le projet <span aria-hidden="true">→</span></a>
-            </div>
-        </div>
-    </article>
-<!-- BUILD:projectsGrid:END -->
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Skills -->
-    <section class="section" id="competences">
-        <div class="container">
-            <div class="section-head" data-reveal>
-                <p class="eyebrow">// Compétences</p>
-                <h2>Ce que je <span class="accent">maîtrise</span></h2>
-            </div>
-            <div class="skills-grid" id="skillsGrid" data-reveal>
-<!-- BUILD:skillsGrid:START -->
-
-    <div class="skill">
-        <div class="skill-icon"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g fill="#2e3436"> <path d="m 7.996094 12 c -0.703125 0 -1.355469 0.371094 -1.714844 0.972656 h -3.285156 c -0.554688 0 -1 0.449219 -1 1 c 0 0.550782 0.445312 1 1 1 h 3.246094 c 0.351562 0.640625 1.023437 1.035156 1.753906 1.039063 c 0.726562 -0.003907 1.398437 -0.398438 1.75 -1.039063 h 3.261718 c 0.550782 0 1 -0.449218 1 -1 c 0 -0.550781 -0.449218 -1 -1 -1 h -3.292968 c -0.363282 -0.601562 -1.015625 -0.972656 -1.71875 -0.972656 z m 0 1 c 0.554687 0 1.003906 0.449219 1.003906 1.007812 c 0 0.554688 -0.449219 1.003907 -1.003906 1.003907 c -0.558594 0 -1.007813 -0.449219 -1.007813 -1.003907 c 0 -0.558593 0.449219 -1.007812 1.007813 -1.007812 z m 0 0"></path> <path d="m 6.992188 10 h 2.007812 v 3 h -2.007812 z m 0 0"></path> <path d="m 11.992188 2 c 1.113281 0 2.007812 0.894531 2.007812 2.007812 v 2.972657 c 0 1.109375 -0.894531 2.003906 -2.007812 2.003906 h -7.984376 c -1.113281 0 -2.007812 -0.894531 -2.007812 -2.003906 v -2.972657 c 0 -1.113281 0.894531 -2.007812 2.007812 -2.007812 z m -11.992188 2.007812 v 2.972657 c 0 2.21875 1.789062 4.003906 4.007812 4.003906 h 7.984376 c 2.21875 0 4.007812 -1.785156 4.007812 -4.003906 v -2.972657 c 0 -2.21875 -1.789062 -4.007812 -4.007812 -4.007812 h -7.984376 c -2.21875 0 -4.007812 1.789062 -4.007812 4.007812 z m 0 0"></path> <path d="m 5 4 c 0.550781 0 1 0.449219 1 1 s -0.449219 1 -1 1 s -1 -0.449219 -1 -1 s 0.449219 -1 1 -1 z m 0 0"></path> <path d="m 8 4 c 0.550781 0 1 0.449219 1 1 s -0.449219 1 -1 1 s -1 -0.449219 -1 -1 s 0.449219 -1 1 -1 z m 0 0"></path> </g> </g></svg></div>
-        <span class="skill-name">Infrastructure &amp; Virtualisation</span>
-        <p class="skill-description">Création de machines virtuelles et configuration d’infrastructures. </p>
-    </div>
-    <div class="skill">
-        <div class="skill-icon"><svg fill="#000000" viewBox="0 0 14 14" role="img" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M 6.7,13 1,13 1,7.3 l 5.7,0 0,5.7 z m 6.3,0 -5.7,0 0,-5.7 5.7,0 0,5.7 z M 6.7,6.7 1,6.7 1,1 l 5.7,0 0,5.7 z m 6.3,0 -5.7,0 0,-5.7 5.7,0 0,5.7 z"></path></g></svg></div>
-        <span class="skill-name">Windows Server</span>
-        <p class="skill-description">Installation et configuration de services sur Windows Server (AD, DHCP, DNS, etc...)</p>
-    </div>
-    <div class="skill">
-        <div class="skill-icon"><svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M8.01005 0.858582L6.01005 14.8586L7.98995 15.1414L9.98995 1.14142L8.01005 0.858582Z" fill="#000000"></path> <path d="M12.5 11.5L11.0858 10.0858L13.1716 8L11.0858 5.91422L12.5 4.5L16 8L12.5 11.5Z" fill="#000000"></path> <path d="M2.82843 8L4.91421 10.0858L3.5 11.5L0 8L3.5 4.5L4.91421 5.91422L2.82843 8Z" fill="#000000"></path> </g></svg></div>
-        <span class="skill-name">Programmation</span>
-        <p class="skill-description">HTML, CSS, JS, Arduino</p>
-    </div>
-    <div class="skill">
-        <div class="skill-icon"><svg viewBox="0 0 512 512" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>support</title> <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="support" fill="#000000" transform="translate(42.666667, 42.666667)"> <path d="M379.734355,174.506667 C373.121022,106.666667 333.014355,-2.13162821e-14 209.067688,-2.13162821e-14 C85.1210217,-2.13162821e-14 45.014355,106.666667 38.4010217,174.506667 C15.2012632,183.311569 -0.101643453,205.585799 0.000508304259,230.4 L0.000508304259,260.266667 C0.000508304259,293.256475 26.7445463,320 59.734355,320 C92.7241638,320 119.467688,293.256475 119.467688,260.266667 L119.467688,230.4 C119.360431,206.121456 104.619564,184.304973 82.134355,175.146667 C86.4010217,135.893333 107.307688,42.6666667 209.067688,42.6666667 C310.827688,42.6666667 331.521022,135.893333 335.787688,175.146667 C313.347976,184.324806 298.68156,206.155851 298.667688,230.4 L298.667688,260.266667 C298.760356,283.199651 311.928618,304.070103 332.587688,314.026667 C323.627688,330.88 300.801022,353.706667 244.694355,360.533333 C233.478863,343.50282 211.780225,336.789048 192.906491,344.509658 C174.032757,352.230268 163.260418,372.226826 167.196286,392.235189 C171.132153,412.243552 188.675885,426.666667 209.067688,426.666667 C225.181549,426.577424 239.870491,417.417465 247.041022,402.986667 C338.561022,392.533333 367.787688,345.386667 376.961022,317.653333 C401.778455,309.61433 418.468885,286.351502 418.134355,260.266667 L418.134355,230.4 C418.23702,205.585799 402.934114,183.311569 379.734355,174.506667 Z M76.8010217,260.266667 C76.8010217,269.692326 69.1600148,277.333333 59.734355,277.333333 C50.3086953,277.333333 42.6676884,269.692326 42.6676884,260.266667 L42.6676884,230.4 C42.6676884,224.302667 45.9205765,218.668499 51.2010216,215.619833 C56.4814667,212.571166 62.9872434,212.571166 68.2676885,215.619833 C73.5481336,218.668499 76.8010217,224.302667 76.8010217,230.4 L76.8010217,260.266667 Z M341.334355,230.4 C341.334355,220.97434 348.975362,213.333333 358.401022,213.333333 C367.826681,213.333333 375.467688,220.97434 375.467688,230.4 L375.467688,260.266667 C375.467688,269.692326 367.826681,277.333333 358.401022,277.333333 C348.975362,277.333333 341.334355,269.692326 341.334355,260.266667 L341.334355,230.4 Z"> </path> </g> </g> </g></svg></div>
-        <span class="skill-name">Support IT</span>
-        <p class="skill-description">Gestion de tickets</p>
-    </div>
-    <div class="skill">
-        <div class="skill-icon"><svg fill="#000000" viewBox="0 0 36 36" version="1.1" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>administrator-solid</title> <circle cx="14.67" cy="8.3" r="6" class="clr-i-solid clr-i-solid-path-1"></circle><path d="M16.44,31.82a2.15,2.15,0,0,1-.38-2.55l.53-1-1.09-.33A2.14,2.14,0,0,1,14,25.84V23.79a2.16,2.16,0,0,1,1.53-2.07l1.09-.33-.52-1a2.17,2.17,0,0,1,.35-2.52,18.92,18.92,0,0,0-2.32-.16A15.58,15.58,0,0,0,2,23.07v7.75a1,1,0,0,0,1,1H16.44Z" class="clr-i-solid clr-i-solid-path-2"></path><path d="M33.7,23.46l-2-.6a6.73,6.73,0,0,0-.58-1.42l1-1.86a.35.35,0,0,0-.07-.43l-1.45-1.46a.38.38,0,0,0-.43-.07l-1.85,1a7.74,7.74,0,0,0-1.43-.6l-.61-2a.38.38,0,0,0-.36-.25H23.84a.38.38,0,0,0-.35.26l-.6,2a6.85,6.85,0,0,0-1.45.61l-1.81-1a.38.38,0,0,0-.44.06l-1.47,1.44a.37.37,0,0,0-.07.44l1,1.82A7.24,7.24,0,0,0,18,22.83l-2,.61a.36.36,0,0,0-.26.35v2.05a.36.36,0,0,0,.26.35l2,.61a7.29,7.29,0,0,0,.6,1.41l-1,1.9a.37.37,0,0,0,.07.44L19.16,32a.38.38,0,0,0,.44.06l1.87-1a7.09,7.09,0,0,0,1.4.57l.6,2.05a.38.38,0,0,0,.36.26h2.05a.38.38,0,0,0,.35-.26l.6-2.05a6.68,6.68,0,0,0,1.38-.57l1.89,1a.38.38,0,0,0,.44-.06L32,30.55a.38.38,0,0,0,.06-.44l-1-1.88a6.92,6.92,0,0,0,.57-1.38l2-.61a.39.39,0,0,0,.27-.35V23.82A.4.4,0,0,0,33.7,23.46Zm-8.83,4.72a3.34,3.34,0,1,1,3.33-3.34A3.34,3.34,0,0,1,24.87,28.18Z" class="clr-i-solid clr-i-solid-path-3"></path> <rect x="0" y="0" width="36" height="36" fill-opacity="0"></rect> </g></svg></div>
-        <span class="skill-name">Administration système</span>
-        <p class="skill-description"> gestion, maintenance et sécurisation des serveurs et des postes</p>
-    </div>
-    <div class="skill">
-        <div class="skill-icon"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>user-admin-network</title> <g id="Layer_2" data-name="Layer 2"> <g id="invisible_box" data-name="invisible box"> <rect width="48" height="48" fill="none"></rect> </g> <g id="icons_Q2" data-name="icons Q2"> <g> <circle cx="24" cy="7" r="5"></circle> <path d="M44,32H42V26a2,2,0,0,0-2-2H26V21h7V17c-2.7-1.4-5.8-3-9-3s-6.3,1.6-9,3v4h7v3H8a2,2,0,0,0-2,2v6H4a2,2,0,0,0-2,2v8a2,2,0,0,0,2,2h8a2,2,0,0,0,2-2V34a2,2,0,0,0-2-2H10V28H22v4H20a2,2,0,0,0-2,2v8a2,2,0,0,0,2,2h8a2,2,0,0,0,2-2V34a2,2,0,0,0-2-2H26V28H38v4H36a2,2,0,0,0-2,2v8a2,2,0,0,0,2,2h8a2,2,0,0,0,2-2V34A2,2,0,0,0,44,32ZM10,40H6V36h4Zm16,0H22V36h4Zm16,0H38V36h4Z"></path> </g> </g> </g> </g></svg></div>
-        <span class="skill-name">Administration réseau</span>
-        <p class="skill-description">Configuration de switchs, routeurs, etc...</p>
-    </div>
-    <div class="skill">
-        <div class="skill-icon"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>dev-ops-solid</title> <g id="Layer_2" data-name="Layer 2"> <g id="invisible_box" data-name="invisible box"> <rect width="48" height="48" fill="none"></rect> </g> <g id="icons_Q2" data-name="icons Q2"> <path d="M46,24A12,12,0,0,0,34,12c-5.2,0-9.5,4.1-11.9,11.4C20.3,28.9,17.3,32,14,32a8,8,0,0,1,0-16h1.2l-1.6,1.6a1.9,1.9,0,0,0,.2,3,2.1,2.1,0,0,0,2.7-.2l4.9-5a1.9,1.9,0,0,0,0-2.8l-4.9-5a2.1,2.1,0,0,0-2.7-.2,1.9,1.9,0,0,0-.2,3L15.2,12H14a12,12,0,0,0,0,24c5.2,0,9.5-4.1,11.9-11.4C27.7,19.1,30.7,16,34,16a8,8,0,0,1,0,16H32.8l1.6-1.6a1.9,1.9,0,0,0-.2-3,2.1,2.1,0,0,0-2.7.2l-4.9,5a1.9,1.9,0,0,0,0,2.8l4.9,5a2.1,2.1,0,0,0,2.7.2,1.9,1.9,0,0,0,.2-3L32.8,36H34A12,12,0,0,0,46,24Z"></path> </g> </g> </g></svg></div>
-        <span class="skill-name">DevOps &amp; Déploiement</span>
-        <p class="skill-description">Déploiement de conteneurs sur Docker avec différents services (Grafana, Apache, LDAP, etc...)</p>
-    </div>
-<!-- BUILD:skillsGrid:END -->
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Veille technologique -->
-    <section class="section" id="veille">
-        <div class="container">
-            <div class="section-head" data-reveal>
-                <p class="eyebrow">// Veille technologique</p>
-                <h2>Fuites de <span class="accent">données</span></h2>
-            </div>
-
-            <div class="veille-intro" data-reveal>
-                <div class="veille-methode">
-                    <p class="veille-methode-title">Ma méthode de veille</p>
-                    <p>Je consulte régulièrement des sources spécialisées : le site du <strong>CERT-FR</strong> pour les bulletins d'alertes officiels, <strong>IT-Connect</strong> pour l'actualité des infrastructures, la <strong>CNIL</strong> pour les sanctions liées aux données personnelles, et <strong>FranceInfo / Journal du Geek</strong> pour les incidents grand public. Je synthétise ensuite les articles retenus à l'aide d'un outil d'IA pour structurer mes analyses et dégager les points techniques clés.</p>
-                    <p class="veille-pratique">En tant qu'alternant chez <strong>GetCaaS</strong>, une PME du secteur IT, j'ai pris conscience que les PME sont des cibles privilégiées des cyberattaquants, souvent moins bien protégées que les grandes structures. Cette réalité m'a conduit à déployer <strong>Passbolt</strong>, un gestionnaire de mots de passe open source avec chiffrement de bout en bout et MFA, pour sécuriser les accès aux données sensibles de l'entreprise. Ma veille sur les fuites de données m'a directement orienté vers cette solution, en montrant les conséquences concrètes d'une gestion défaillante des credentials.</p>
+        <!-- FAQ -->
+        <section class="section" id="faq">
+            <div class="container faq-wrap">
+                <header class="section-head">
+                    <p class="kicker">FAQ</p>
+                    <h2>Questions fréquentes</h2>
+                </header>
+                <div class="faq">
+                    <details>
+                        <summary>Où intervenez-vous ?</summary>
+                        <p>À Rouen et dans sa métropole. Pour les prestations plus importantes, je me déplace aussi plus loin en Normandie. Beaucoup de dépannages se font à distance, où que vous soyez.</p>
+                    </details>
+                    <details>
+                        <summary>Comment fonctionne le dépannage à distance ?</summary>
+                        <p>Vous installez un petit logiciel de prise en main à distance que je vous indique. Vous me donnez un code d'accès à usage unique, vous voyez tout ce que je fais à l'écran, et vous pouvez couper la connexion à tout moment.</p>
+                    </details>
+                    <details>
+                        <summary>Est-ce que vous remplacez des pièces ?</summary>
+                        <p>Non. Je diagnostique les pannes, y compris matérielles, et je règle tout ce qui est logiciel et système. Si une pièce doit être changée, je vous dis laquelle et je vous oriente vers un réparateur.</p>
+                    </details>
+                    <details>
+                        <summary>Le devis est-il payant ?</summary>
+                        <p>Non, le devis est gratuit et sans engagement. Je vous annonce le prix avant d'intervenir, et je vous préviens si quelque chose change en cours de route.</p>
+                    </details>
+                    <details>
+                        <summary>Mes données sont-elles en sécurité ?</summary>
+                        <p>Je n'accède qu'à ce qui est nécessaire pour l'intervention et je ne copie rien sans votre accord. Les accès que vous me donnez sont supprimés à la fin de la mission.</p>
+                    </details>
+                    <details>
+                        <summary>Comment se passe le paiement ?</summary>
+                        <p>Vous recevez une facture après l'intervention, payable par virement. Pour les projets plus longs, comme un site web, un acompte est demandé au démarrage.</p>
+                    </details>
                 </div>
             </div>
+        </section>
 
-            <div class="veille-filters" data-reveal>
-                <button class="veille-filter active" data-category="all">Tous</button>
-                <button class="veille-filter" data-category="gouvernement">Gouvernement</button>
-                <button class="veille-filter" data-category="education">Éducation</button>
-                <button class="veille-filter" data-category="sante">Santé</button>
-                <button class="veille-filter" data-category="finance">Finance</button>
-                <button class="veille-filter" data-category="telecom">Télécom</button>
+        <!-- CONTACT -->
+        <section class="section section-alt" id="contact">
+            <div class="container contact">
+                <div class="contact-info">
+                    <p class="kicker">Contact</p>
+                    <h2>Parlons de votre besoin</h2>
+                    <p>Décrivez votre problème ou votre projet. Je vous réponds sous 48 heures avec une première analyse et un devis gratuit.</p>
+                    <ul class="contact-list">
+                        <li>
+                            <span class="label">E-mail</span>
+                            <a href="mailto:redouane@saraoui.fr">redouane@saraoui.fr</a>
+                        </li>
+                        <li>
+                            <span class="label">LinkedIn</span>
+                            <a href="https://www.linkedin.com/in/redouane-saraoui/" target="_blank" rel="noopener">redouane-saraoui</a>
+                        </li>
+                        <li>
+                            <span class="label">Zone</span>
+                            <span>Rouen et alentours, à distance partout</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <form class="contact-form" id="contactForm" novalidate>
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="f-prenom">Prénom</label>
+                            <input id="f-prenom" name="prenom" type="text" autocomplete="given-name" required maxlength="80">
+                        </div>
+                        <div class="field">
+                            <label for="f-nom">Nom</label>
+                            <input id="f-nom" name="nom" type="text" autocomplete="family-name" required minlength="2" maxlength="120">
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="f-email">E-mail</label>
+                            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200">
+                        </div>
+                        <div class="field">
+                            <label for="f-tel">Téléphone <span class="optional">(facultatif)</span></label>
+                            <input id="f-tel" name="telephone" type="tel" autocomplete="tel" maxlength="30">
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <fieldset class="field">
+                            <legend>Vous êtes</legend>
+                            <div class="segmented">
+                                <label><input type="radio" name="profil" value="particulier" checked> Particulier</label>
+                                <label><input type="radio" name="profil" value="professionnel"> Professionnel</label>
+                            </div>
+                        </fieldset>
+                        <div class="field">
+                        <label for="f-besoin">Votre besoin</label>
+                        <select id="f-besoin" name="besoin" required>
+                            <option value="">Choisissez…</option>
+                            <option>Dépannage PC ou serveur</option>
+                            <option>Installation et sauvegarde</option>
+                            <option>Wi-Fi et réseau</option>
+                            <option>Réseau et pare-feu (pro)</option>
+                            <option>Serveurs et Active Directory</option>
+                            <option>Maintenance et supervision</option>
+                            <option>Cybersécurité</option>
+                            <option>Microsoft 365 et messagerie</option>
+                            <option>DevOps et déploiement</option>
+                            <option>Site web</option>
+                            <option>Autre</option>
+                        </select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="f-message">Message</label>
+                        <textarea id="f-message" name="message" rows="6" required minlength="10" maxlength="4000" placeholder="Exemple : mon PC portable met 5 minutes à démarrer depuis une mise à jour."></textarea>
+                    </div>
+                    <!-- Piège à robots : doit rester vide -->
+                    <div class="hp" aria-hidden="true">
+                        <label for="f-site">Ne pas remplir</label>
+                        <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
+                    </div>
+                    <label class="consent" for="f-consent">
+                        <input id="f-consent" name="consent" type="checkbox" required>
+                        <span>J'accepte que mes informations soient utilisées pour répondre à ma demande. Voir la <a href="politique-confidentialite.html">politique de confidentialité</a>.</span>
+                    </label>
+                    <button type="submit" class="btn btn-primary">Envoyer ma demande</button>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                </form>
             </div>
-            <div class="veille-grid" data-reveal>
-
-                <!-- Sept. 2025 -->
-                <a class="veille-card" data-category="telecom" href="https://www.it-connect.fr/fuite-de-donnees-sfr-19-millions-de-clients-exposes/" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Télécom</span><span class="pill">19M clients</span><span class="pill">IBAN exposés</span></div>
-                        <h3 class="veille-title">SFR — 19 millions de clients exposés, dont IBAN et adresses</h3>
-                        <p class="veille-desc">Un attaquant revendique l'exfiltration de données de 19 millions d'abonnés SFR : noms, prénoms, adresses postales et IBAN. L'incident révèle des lacunes dans la segmentation des bases de données et l'absence de chiffrement des données bancaires au repos — deux mesures fondamentales pour tout administrateur d'infrastructure hébergeant des données personnelles sensibles.</p>
-                        <div class="veille-meta"><span>IT-Connect</span><span>Sept. 2025</span></div>
-                    </div>
-                </a>
-
-                <!-- Oct. 2025 -->
-                <a class="veille-card" data-category="sante" href="https://www.cert.ssi.gouv.fr/alerte/CERTFR-2025-ALE-010/" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Santé</span><span class="pill">Ransomware</span><span class="pill">CERT-FR</span></div>
-                        <h3 class="veille-title">CHU de Rouen — Cyberattaque par ransomware, données patients chiffrées</h3>
-                        <p class="veille-desc">Le CHU de Rouen est victime d'une attaque par ransomware qui chiffre les dossiers médicaux et paralyse les systèmes pendant plusieurs jours. Le CERT-FR publie une alerte. Cet incident illustre les risques liés à la latéralisation dans les réseaux hospitaliers et l'importance de segmenter les VLAN, d'appliquer le principe du moindre privilège et de disposer de sauvegardes hors ligne testées régulièrement.</p>
-                        <div class="veille-meta"><span>CERT-FR</span><span>Oct. 2025</span></div>
-                    </div>
-                </a>
-
-                <!-- Nov. 2025 -->
-                <a class="veille-card" data-category="education" href="https://www.cert.ssi.gouv.fr/alerte/CERTFR-2025-ALE-012/" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Éducation</span><span class="pill">CERT-FR</span><span class="pill">ENT piraté</span></div>
-                        <h3 class="veille-title">ENT académiques — Accès non autorisé aux bulletins scolaires</h3>
-                        <p class="veille-desc">Plusieurs Espaces Numériques de Travail académiques sont compromis, permettant l'accès aux bulletins de notes d'élèves. L'attaque exploite des comptes mal protégés (absence de MFA) et des sessions non expirées. En tant qu'alternant, cela confirme l'importance du déploiement de solutions MFA comme je l'ai mis en place via Passbolt chez GetCaaS pour protéger les accès sensibles.</p>
-                        <div class="veille-meta"><span>CERT-FR</span><span>Nov. 2025</span></div>
-                    </div>
-                </a>
-
-                <!-- Déc. 2025 -->
-                <a class="veille-card" data-category="sante" href="https://www.cnil.fr/fr/viamedis-almerys-amendes" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Santé</span><span class="pill">33M assurés</span><span class="pill">Amende CNIL</span></div>
-                        <h3 class="veille-title">Viamedis / Almerys — 33 millions d'assurés, condamnation CNIL définitive</h3>
-                        <p class="veille-desc">La condamnation définitive des opérateurs de tiers-payant Viamedis et Almerys est prononcée par la CNIL : 33 millions d'assurés touchés par la fuite de 2024. L'enquête révèle l'absence de détection d'intrusion efficace (SIEM) et un contrôle insuffisant des accès API. Pour un administrateur SISR, cela rappelle l'obligation d'implémenter des outils de supervision des flux réseau et de journalisation des accès.</p>
-                        <div class="veille-meta"><span>CNIL</span><span>Déc. 2025</span></div>
-                    </div>
-                </a>
-
-                <!-- Jan. 2026 -->
-                <a class="veille-card" data-category="gouvernement" href="https://www.cnil.fr/en/data-breach-5million-fine-france-travail" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Gouvernement</span><span class="pill">Amende CNIL</span><span class="pill">5 M€</span></div>
-                        <h3 class="veille-title">France Travail — 5 M€ d'amende CNIL pour défaut de sécurité</h3>
-                        <p class="veille-desc">L'ancien Pôle Emploi est sanctionné par la CNIL pour ne pas avoir correctement protégé les données personnelles de millions de demandeurs d'emploi. L'enquête pointe un défaut de chiffrement et une absence de contrôle des accès internes. Pour un admin réseau, cela souligne l'importance de chiffrer les bases de données et de segmenter les droits d'accès par rôle (RBAC).</p>
-                        <div class="veille-meta"><span>CNIL</span><span>Jan. 2026</span></div>
-                    </div>
-                </a>
-
-                <a class="veille-card" data-category="telecom" href="https://www.cnil.fr/fr/sanction-free-2026" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Télécom</span><span class="pill">Amende CNIL</span><span class="pill">42 M€</span></div>
-                        <h3 class="veille-title">Free — 42 M€ d'amende pour la fuite de 24 millions d'abonnés</h3>
-                        <p class="veille-desc">Suite à la fuite de 2024 ayant exposé les données de 24 millions d'abonnés (coordonnées, IBAN), la CNIL prononce une amende record de 42 M€ contre le groupe Iliad. L'enquête révèle des défauts de chiffrement et une absence de détection d'intrusion efficace. Pour un administrateur réseau, cela rappelle l'importance de mettre en place des solutions SIEM et de chiffrer les bases de données sensibles, même en environnement interne.</p>
-                        <div class="veille-meta"><span>CNIL</span><span>Jan. 2026</span></div>
-                    </div>
-                </a>
-
-                <!-- Fév. 2026 -->
-                <a class="veille-card" data-category="finance" href="https://www.empruntis.com/rachat-credits/actualites/2026/piratage-fichier-ficoba-20802/" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Finance</span><span class="pill">FICOBA</span><span class="pill">1,2M comptes</span></div>
-                        <h3 class="veille-title">FICOBA — 1,2 million de comptes bancaires consultés illégalement</h3>
-                        <p class="veille-desc">Des identifiants d'un agent des Finances publiques sont volés pour accéder au fichier national des comptes bancaires (FICOBA) : IBAN, identités et adresses exfiltrés pour 1,2 million de personnes. Cet incident illustre le risque des comptes à privilèges non surveillés et l'absence d'alertes sur les comportements anormaux — un cas typique où un SIEM avec règles de détection aurait permis de stopper l'exfiltration.</p>
-                        <div class="veille-meta"><span>Empruntis</span><span>Fév. 2026</span></div>
-                    </div>
-                </a>
-
-                <!-- Mars 2026 -->
-                <a class="veille-card" data-category="education" href="https://www.it-connect.fr/piratage-du-crous-les-donnees-de-774-000-etudiants-dans-la-nature-mars-2026/" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Éducation</span><span class="pill">DumpSec</span><span class="pill">774 000 étudiants</span></div>
-                        <h3 class="veille-title">CROUS — 774 000 étudiants exposés, passeports et diplômes inclus</h3>
-                        <p class="veille-desc">Le groupe DumpSec accède à la plateforme MesRDV du CROUS via un compte authentifié mais mal cloisonné : 774 000 étudiants touchés dont 139 000 avec leurs pièces d'identité, passeports et justificatifs de domicile. L'attaque exploite un problème de gestion des droits et des rôles (RBAC). En infrastructure, cela souligne la nécessité d'appliquer le principe du moindre privilège sur les comptes de service et les APIs exposées.</p>
-                        <div class="veille-meta"><span>IT-Connect</span><span>Mars 2026</span></div>
-                    </div>
-                </a>
-
-                <a class="veille-card" data-category="sante" href="https://www.journaldugeek.com/2026/03/06/nouvelle-fuite-de-donnees-medicales-15-millions-de-francais-exposes-et-un-scandale-en-perspective/" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Santé</span><span class="pill">DumpSec</span><span class="pill">15M patients</span></div>
-                        <h3 class="veille-title">Cegedim Santé — 15 millions de dossiers médicaux compromis</h3>
-                        <p class="veille-desc">Le logiciel médical Cegedim est victime de DumpSec : 15 millions de dossiers patients dont 164 000 avec annotations médicales sensibles (diagnostics, prescriptions). L'attaque révèle une absence de chiffrement des données médicales au repos et un contrôle d'accès insuffisant entre les différents clients du logiciel. Pour un admin SISR, c'est un rappel de l'importance de la isolation des données par tenant dans les architectures multi-clients.</p>
-                        <div class="veille-meta"><span>Journal du Geek</span><span>Mars 2026</span></div>
-                    </div>
-                </a>
-
-                <!-- Avr. 2026 -->
-                <a class="veille-card" data-category="gouvernement" href="https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/l-ants-visee-par-une-cyberattaque-massive-jusqu-a-10-millions-de-comptes-concernes_7952141.html" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Gouvernement</span><span class="pill">IDOR</span><span class="pill">~19M personnes</span></div>
-                        <h3 class="veille-title">ANTS — Portail France Titres piraté via une faille IDOR</h3>
-                        <p class="veille-desc">L'Agence Nationale des Titres Sécurisés est victime d'une vulnérabilité IDOR (Insecure Direct Object Reference) sur son API : un attaquant pouvait accéder aux données d'un autre utilisateur en modifiant simplement un identifiant dans la requête HTTP. Environ 19 millions de personnes sont concernées (noms, prénoms, dates de naissance). Cet incident illustre l'importance de la validation des droits d'accès côté serveur, et non uniquement côté client — une bonne pratique fondamentale en sécurisation d'API.</p>
-                        <div class="veille-meta"><span>franceinfo</span><span>Avr. 2026</span></div>
-                    </div>
-                </a>
-
-                <a class="veille-card" data-category="education" href="https://www.journaldugeek.com/2026/04/16/piratage-massif-de-leducation-nationale-les-donnees-de-35-millions-deleves-mineurs-ont-fuite/" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Éducation</span><span class="pill">DumpSec</span><span class="pill">3,5M élèves</span></div>
-                        <h3 class="veille-title">ÉduConnect — 3,5 millions d'élèves mineurs dans la nature</h3>
-                        <p class="veille-desc">Le groupe DumpSec exfiltre les données de 3,5 millions d'élèves : bulletins scolaires, mots de passe stockés en clair, données administratives et documents ASSR2. Le stockage des mots de passe en clair constitue une faute grave — toute infrastructure doit utiliser un hachage salé (bcrypt, Argon2). Cet incident souligne aussi l'absence de politique de rotation des mots de passe et de surveillance des exports de données massifs.</p>
-                        <div class="veille-meta"><span>Journal du Geek</span><span>Avr. 2026</span></div>
-                    </div>
-                </a>
-
-                <a class="veille-card" data-category="education" href="https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-donnees-de-705-000-anciens-candidats-de-parcoursup-en-occitanie-ont-ete-piratees_7959473.html" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Éducation</span><span class="pill">705 000 candidats</span></div>
-                        <h3 class="veille-title">Parcoursup — 705 000 candidats d'Occitanie piratés</h3>
-                        <p class="veille-desc">Un accès frauduleux via un compte autorisé compromis permet l'exfiltration des données de 705 000 candidats Parcoursup 2023 et 2025 : noms, adresses, nationalités, historique scolaire, statut boursier et données parentales. L'utilisation d'un compte légitime rend la détection difficile — c'est exactement le cas d'usage justifiant un SIEM avec analyse comportementale (UEBA) pour détecter les accès anormaux par volume ou horaire.</p>
-                        <div class="veille-meta"><span>franceinfo</span><span>Avr. 2026</span></div>
-                    </div>
-                </a>
-
-                <!-- Mai 2026 -->
-                <a class="veille-card" data-category="telecom" href="https://www.journaldugeek.com/2026/05/11/bouygues-telecom-victime-dune-nouvelle-fuite-de-donnees-comment-savoir-si-vous-etes-touches/" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Télécom</span><span class="pill">4,5M clients</span><span class="pill">80 Go exfiltrés</span></div>
-                        <h3 class="veille-title">Bouygues Telecom — 4,5 millions de clients fibre exposés</h3>
-                        <p class="veille-desc">Une base de données de 80 Go couvrant 4,5 millions de clients fibre (2022–2026) est mise en vente sur des forums cybercriminels : noms, dates de naissance, adresses complètes, e-mails et téléphones. L'incident illustre le risque d'exfiltration silencieuse sur de longues périodes, et rappelle l'importance de la surveillance des flux sortants (DLP) et de la détection d'anomalies réseau pour repérer des exports massifs.</p>
-                        <div class="veille-meta"><span>Journal du Geek</span><span>Mai 2026</span></div>
-                    </div>
-                </a>
-
-                <a class="veille-card" data-category="sante" href="https://www.journaldugeek.com/2026/05/26/plusieurs-mutuelles-victimes-dune-enorme-fuite-de-donnees-comment-savoir-si-vous-etes-concernes/" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Santé</span><span class="pill">Almerys</span><span class="pill">44M lignes</span></div>
-                        <h3 class="veille-title">Mutuelles / Almerys — 44 millions de lignes de données de santé en vente</h3>
-                        <p class="veille-desc">Le tiers-payant Almerys est de nouveau impliqué dans une fuite massive : 44 millions de lignes de données sensibles (2010–2026) compilées en un seul fichier mis en vente. Cet incident fait écho à la condamnation CNIL de décembre 2025 et montre que les mesures correctives n'ont pas été suffisantes. En infrastructure, cela souligne la nécessité d'audits réguliers post-incident et de tests de pénétration pour vérifier l'efficacité des correctifs déployés.</p>
-                        <div class="veille-meta"><span>Journal du Geek</span><span>Mai 2026</span></div>
-                    </div>
-                </a>
-
-                <a class="veille-card" data-category="gouvernement" href="https://www.cnil.fr/fr/exposition-de-16-milliards-didentifiants-et-des-mots-de-passe-que-faire" target="_blank" rel="noopener noreferrer">
-                    <div class="veille-card-body">
-                        <div class="veille-tags"><span class="pill">Alerte CNIL</span><span class="pill">16 milliards</span><span class="pill">Identifiants</span></div>
-                        <h3 class="veille-title">CNIL — Alerte : 16 milliards d'identifiants et mots de passe en circulation</h3>
-                        <p class="veille-desc">La CNIL publie une alerte majeure suite à la découverte d'une base mondiale de 16 milliards d'identifiants et mots de passe compilés depuis des fuites successives. Cette publication de bonnes pratiques rappelle l'importance du gestionnaire de mots de passe, du MFA et de la rotation régulière des credentials — des mesures que j'ai contribué à mettre en œuvre chez GetCaaS via le déploiement de Passbolt.</p>
-                        <div class="veille-meta"><span>CNIL</span><span>Mai 2026</span></div>
-                    </div>
-                </a>
-
-            </div>
-        </div>
-    </section>
-
-
-
-
-    <!-- Contact -->
-    <section class="section contact" id="contact">
-        <div class="container">
-            <div class="contact-wrap" data-reveal>
-                <p class="eyebrow">// Contact</p>
-                <h2>Travaillons <span class="accent">ensemble</span></h2>
-                <p class="contact-desc">Vous avez un projet, une opportunité ou simplement envie d'échanger ? N'hésitez pas à me contacter via les canaux ci-dessous.</p>
-                <div class="contact-actions" id="contactButtons"><!-- BUILD:contactButtons:START -->
-<a href="mailto:redouane@saraoui.fr" class="contact-link" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg> Email</a>
-<a href="https://www.linkedin.com/in/redouane-saraoui/" class="contact-link" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
-<a href="tel:0606496618" class="contact-link" aria-label="Téléphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg> Téléphone</a>
-<!-- BUILD:contactButtons:END --></div>
-            </div>
-        </div>
-    </section>
-
-
+        </section>
     </main>
 
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de l'image" hidden>
-        <button class="lightbox-close" type="button" aria-label="Fermer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-        </button>
-        <img class="lightbox-img" alt="">
-    </div>
-
-    <!-- Bannière consentement cookies -->
-    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Gestion des cookies" hidden>
-        <div class="cookie-banner__inner">
-            <div class="cookie-banner__text">
-<p>Ce site ne vous piste pas. Il utilise uniquement le stockage local de votre navigateur pour mémoriser votre thème, et fait appel à Google Fonts et Supabase pour son fonctionnement — sans cookie publicitaire ni analytique. <a href="politique-confidentialite.html">En savoir plus</a></p>
-            </div>
-            <div class="cookie-banner__actions">
-                <button class="cookie-btn cookie-btn--accept" id="cookieAccept" type="button">Compris</button>
-                <button class="cookie-btn cookie-btn--decline" id="cookieDecline" type="button">Continuer sans accepter</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
     <footer class="site-footer">
         <div class="container footer-inner">
-            <span>© <span id="year">2025</span> — Redouane</span>
-            <div class="footer-center">
-                <a href="mentions-legales.html" class="footer-legal-link">Mentions légales</a>
-                <span class="footer-sep">·</span>
-                <a href="politique-confidentialite.html" class="footer-legal-link">Confidentialité</a>
-            </div>
-            <span>BTS SIO · Admin Sys &amp; Réseaux <a href="admin-login.html" class="heart-link">♥</a> GetCaas</span>
+            <a href="#top" class="brand brand-small">r<span class="brand-dot">.</span>saraoui</a>
+            <span>© <span id="year">2026</span> Redouane Saraoui, informaticien indépendant à Rouen</span>
+            <span class="footer-links">
+                <a href="mentions-legales.html">Mentions légales</a>
+                <a href="politique-confidentialite.html">Confidentialité</a>
+            </span>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <script src="supabase-credentials.js"></script>
-    <script src="supabase-config.js"></script>
-    <script src="script.js"></script>
-    <script src="render-helpers.js"></script>
-    <script src="portfolio-loader.js?v=2"></script>
-    <script>
-    (function() {
-      var filters = document.querySelectorAll('.veille-filter');
-      filters.forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          filters.forEach(function(b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          var cat = btn.dataset.category;
-          document.querySelectorAll('.veille-card').forEach(function(card) {
-            card.style.display = (cat === 'all' || card.dataset.category === cat) ? '' : 'none';
-          });
-        });
-      });
-    })();
-    </script>
-    <script>
-    (function() {
-      var lightbox = document.getElementById('lightbox');
-      if (!lightbox) return;
-      var img = lightbox.querySelector('.lightbox-img');
-      var closeBtn = lightbox.querySelector('.lightbox-close');
-
-      function open(src, alt) {
-        img.src = src;
-        img.alt = alt || '';
-        lightbox.hidden = false;
-        requestAnimationFrame(function() { lightbox.classList.add('is-open'); });
-        document.body.style.overflow = 'hidden';
-      }
-      function close() {
-        lightbox.classList.remove('is-open');
-        document.body.style.overflow = '';
-        setTimeout(function() { lightbox.hidden = true; img.src = ''; }, 250);
-      }
-
-      document.addEventListener('click', function(e) {
-        var btn = e.target.closest('[data-lightbox-src]');
-        if (btn) {
-          e.preventDefault();
-          open(btn.dataset.lightboxSrc, btn.dataset.lightboxAlt);
-        }
-      });
-      closeBtn.addEventListener('click', close);
-      lightbox.addEventListener('click', function(e) { if (e.target === lightbox) close(); });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && !lightbox.hidden) close();
-      });
-    })();
-    </script>
-
-    <script>
-    (function() {
-      var banner = document.getElementById('cookieBanner');
-      if (!banner) return;
-      var key = 'cookie_consent';
-
-      if (!localStorage.getItem(key)) {
-        banner.hidden = false;
-        requestAnimationFrame(function() { banner.classList.add('is-visible'); });
-      }
-
-      function dismiss(value) {
-        localStorage.setItem(key, value);
-        banner.classList.remove('is-visible');
-        setTimeout(function() { banner.hidden = true; }, 350);
-      }
-
-      document.getElementById('cookieAccept').addEventListener('click', function() { dismiss('accepted'); });
-      document.getElementById('cookieDecline').addEventListener('click', function() { dismiss('declined'); });
-    })();
-    </script>
+    <script src="script.js?v=7"></script>
 </body>
 </html>

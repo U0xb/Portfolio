@@ -3,408 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Politique de confidentialité &amp; cookies — Redouane Saraoui</title>
-    <meta name="description" content="Politique de confidentialité et gestion des cookies du portfolio de Redouane Saraoui, conformément au RGPD.">
+    <title>Confidentialité · r.saraoui</title>
+    <meta name="description" content="Politique de confidentialité du site r.saraoui : données du formulaire de contact, services tiers et vos droits.">
     <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://redouane.saraoui.fr/politique-confidentialite.html">
-
+    <script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
-
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="favicon.png" type="image/png">
-
-    <style>
-        .legal-page {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 7rem 2rem 4rem;
-            position: relative;
-            z-index: 1;
-        }
-        .legal-back {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--muted);
-            text-decoration: none;
-            margin-bottom: 2.5rem;
-            transition: color 0.2s;
-        }
-        .legal-back:hover { color: var(--accent); }
-        .legal-back svg { width: 16px; height: 16px; }
-        .legal-header {
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid var(--border);
-        }
-        .legal-header .tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            margin-bottom: 1rem;
-        }
-        .legal-header h1 {
-            font-size: clamp(1.6rem, 4vw, 2.2rem);
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 0.75rem;
-        }
-        .legal-header .updated {
-            font-size: 0.82rem;
-            color: var(--muted);
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .legal-section {
-            margin-bottom: 2.5rem;
-        }
-        .legal-section h2 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--accent2);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-        .legal-section h2::before {
-            content: '';
-            display: inline-block;
-            width: 3px;
-            height: 1.1em;
-            background: var(--accent);
-            border-radius: 2px;
-            flex-shrink: 0;
-        }
-        .legal-section h3 {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text);
-            margin: 1.2rem 0 0.5rem;
-        }
-        .legal-section p,
-        .legal-section li {
-            color: var(--muted);
-            font-size: 0.92rem;
-            line-height: 1.8;
-        }
-        .legal-section ul {
-            list-style: none;
-            padding-left: 1.2rem;
-            margin-top: 0.5rem;
-        }
-        .legal-section ul li { margin-bottom: 0.3rem; }
-        .legal-section ul li::before {
-            content: '—';
-            color: var(--accent);
-            margin-right: 0.5rem;
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .legal-section a {
-            color: var(--accent2);
-            text-decoration: none;
-        }
-        .legal-section a:hover { text-decoration: underline; }
-        .info-block {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--accent);
-            border-radius: 0 8px 8px 0;
-            padding: 1.2rem 1.5rem;
-            margin-top: 1rem;
-        }
-        .info-block p { margin-bottom: 0.3rem; font-size: 0.92rem; color: var(--muted); }
-        .info-block p:last-child { margin-bottom: 0; }
-        .info-block strong { color: var(--text); }
-        .table-wrapper {
-            overflow-x: auto;
-            margin-top: 1rem;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.87rem;
-        }
-        th {
-            background: var(--card);
-            color: var(--accent2);
-            font-weight: 600;
-            padding: 0.7rem 1rem;
-            text-align: left;
-            border-bottom: 2px solid var(--border);
-            white-space: nowrap;
-        }
-        td {
-            padding: 0.7rem 1rem;
-            color: var(--muted);
-            border-bottom: 1px solid var(--border);
-            vertical-align: top;
-        }
-        tr:last-child td { border-bottom: none; }
-        .badge {
-            display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            background: rgba(255, 106, 0, 0.12);
-            color: var(--accent2);
-            border: 1px solid rgba(255, 106, 0, 0.25);
-            white-space: nowrap;
-        }
-        .rights-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-        .right-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 1rem 1.2rem;
-        }
-        .right-card strong {
-            display: block;
-            font-size: 0.88rem;
-            color: var(--text);
-            margin-bottom: 0.3rem;
-        }
-        .right-card span {
-            font-size: 0.82rem;
-            color: var(--muted);
-        }
-        .cookie-reset-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-top: 1rem;
-            padding: 0.55rem 1.2rem;
-            background: transparent;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            color: var(--muted);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            cursor: pointer;
-            transition: border-color 0.2s, color 0.2s;
-        }
-        .cookie-reset-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
-
     <header class="site-header">
-        <div class="header-inner container">
-            <a href="index.html" class="brand">r.<span>saraoui</span></a>
-            <nav class="site-nav" aria-label="Navigation principale"></nav>
+        <div class="container header-inner">
+            <a href="index.html" class="brand">r<span class="brand-dot">.</span>saraoui</a>
+            <div class="header-tools">
+                <button class="theme-toggle" type="button" aria-label="Passer au thème sombre">
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+            </div>
         </div>
     </header>
 
-    <main class="legal-page">
-        <a href="index.html" class="legal-back">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-            Retour au portfolio
-        </a>
+    <main class="legal">
+        <div class="container">
+            <a href="index.html" class="legal-back">← Retour à l'accueil</a>
+            <p class="kicker">RGPD · Vie privée</p>
+            <h1>Politique de confidentialité</h1>
+            <p class="updated">Dernière mise à jour : 10 novembre 2026</p>
 
-        <div class="legal-header">
-            <div class="tag">RGPD · Vie privée</div>
-            <h1>Politique de confidentialité &amp; cookies</h1>
-            <p class="updated">Dernière mise à jour : 4 mai 2026</p>
-        </div>
-
-        <!-- 1. Responsable -->
-        <div class="legal-section">
-            <h2>Responsable du traitement</h2>
-            <div class="info-block">
-                <p><strong>Identité :</strong> Redouane Saraoui (particulier)</p>
-                <p><strong>E-mail :</strong> <a href="mailto:redouane@saraoui.fr">redouane@saraoui.fr</a></p>
-                <p><strong>Site :</strong> <a href="https://redouane.saraoui.fr">https://redouane.saraoui.fr</a></p>
-            </div>
-            <p style="margin-top:0.8rem;">Conformément au Règlement (UE) 2016/679 (RGPD) et à la loi Informatique &amp; Libertés modifiée, vous êtes informé(e) des conditions dans lesquelles vos données sont traitées lors de la visite de ce site.</p>
-        </div>
-
-        <!-- 2. Données collectées -->
-        <div class="legal-section">
-            <h2>Données collectées</h2>
-            <p>Ce site est un portfolio personnel <strong style="color:var(--text);">sans formulaire de contact, sans compte utilisateur et sans système de tracking</strong>. Les seules interactions avec des données sont :</p>
-            <ul style="margin-top:0.8rem;">
-                <li><strong style="color:var(--text);">Préférence de thème (clair/sombre)</strong> — stockée localement dans votre navigateur via <code style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--accent2);">localStorage</code>, jamais transmise à un serveur.</li>
-                <li><strong style="color:var(--text);">Consentement cookies</strong> — votre choix concernant cette bannière est enregistré dans <code style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--accent2);">localStorage</code>, jamais transmis à un serveur.</li>
-                <li><strong style="color:var(--text);">Logs serveur</strong> — l'hébergeur peut enregistrer automatiquement votre adresse IP et les pages consultées à des fins de sécurité (voir section hébergeur ci-dessous).</li>
-            </ul>
-        </div>
-
-        <!-- 3. Services tiers -->
-        <div class="legal-section">
-            <h2>Services tiers</h2>
-            <p>Ce site fait appel à des services tiers qui peuvent effectuer des traitements indépendants :</p>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Service</th>
-                            <th>Usage</th>
-                            <th>Base légale</th>
-                            <th>Politique de confidentialité</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong style="color:var(--text);">Google Fonts</strong><br><span style="font-size:0.8rem;">Google LLC</span></td>
-                            <td>Chargement des polices Inter &amp; JetBrains Mono. Lors du chargement, votre adresse IP est transmise aux serveurs Google.</td>
-                            <td><span class="badge">Intérêt légitime</span></td>
-                            <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong style="color:var(--text);">Supabase</strong><br><span style="font-size:0.8rem;">Supabase Inc.</span></td>
-                            <td>Backend du portfolio (chargement dynamique du contenu : projets, compétences, etc.). Aucune donnée vous concernant n'est envoyée à Supabase.</td>
-                            <td><span class="badge">Intérêt légitime</span></td>
-                            <td><a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">supabase.com/privacy</a></td>
-                        </tr>
-                        <tr>
-                            <td><strong style="color:var(--text);">jsDelivr CDN</strong><br><span style="font-size:0.8rem;">Prospect One</span></td>
-                            <td>Distribution du SDK Supabase côté client. Peut enregistrer votre adresse IP dans ses logs.</td>
-                            <td><span class="badge">Intérêt légitime</span></td>
-                            <td><a href="https://www.jsdelivr.com/privacy-policy-jsdelivr-net" target="_blank" rel="noopener noreferrer">jsdelivr.com/privacy-policy</a></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <p style="margin-top:0.8rem; font-size:0.82rem;">Ces services sont utilisés dans le cadre de l'intérêt légitime (article 6.1.f du RGPD) pour assurer le bon fonctionnement technique du site. Aucun service de tracking, de publicité ou d'analyse comportementale n'est utilisé.</p>
-        </div>
-
-        <!-- 4. Cookies & stockage local -->
-        <div class="legal-section">
-            <h2>Cookies &amp; stockage local</h2>
-
-            <h3>Cookies strictement nécessaires</h3>
-            <p>Ce site n'utilise pas de cookies propres (aucun cookie n'est déposé sur votre navigateur par ce site). Le stockage local (<code style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--accent2);">localStorage</code>) est utilisé uniquement pour des finalités fonctionnelles :</p>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Clé localStorage</th>
-                            <th>Finalité</th>
-                            <th>Durée</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><code style="font-family:'JetBrains Mono',monospace;color:var(--accent2);">theme</code></td>
-                            <td>Mémoriser votre préférence de thème (clair ou sombre).</td>
-                            <td>Jusqu'à effacement manuel</td>
-                        </tr>
-                        <tr>
-                            <td><code style="font-family:'JetBrains Mono',monospace;color:var(--accent2);">cookie_consent</code></td>
-                            <td>Enregistrer votre réponse à la bannière d'information cookies.</td>
-                            <td>Jusqu'à effacement manuel</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <p style="margin-top:0.8rem;">Le <code style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--accent2);">localStorage</code> est stocké localement sur votre appareil et n'est jamais transmis à un serveur tiers. Il ne constitue pas un cookie au sens technique, mais est soumis aux mêmes principes de transparence.</p>
-
-            <h3>Réinitialiser vos préférences</h3>
-            <p>Vous pouvez réinitialiser vos préférences de cookies à tout moment :</p>
-            <button class="cookie-reset-btn" onclick="resetConsent()">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                Réinitialiser mes préférences cookies
-            </button>
-        </div>
-
-        <!-- 5. Durée de conservation -->
-        <div class="legal-section">
-            <h2>Durée de conservation</h2>
-            <p>Aucune donnée personnelle n'est collectée ni conservée par ce site sur un serveur. Les données stockées dans le <code style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--accent2);">localStorage</code> de votre navigateur sont conservées jusqu'à ce que vous les supprimiez manuellement (via les paramètres de votre navigateur ou le bouton ci-dessus).</p>
-        </div>
-
-        <!-- 6. Droits -->
-        <div class="legal-section">
-            <h2>Vos droits (RGPD)</h2>
-            <p>Conformément aux articles 15 à 22 du RGPD, vous disposez des droits suivants :</p>
-            <div class="rights-grid">
-                <div class="right-card">
-                    <strong>Droit d'accès (art. 15)</strong>
-                    <span>Obtenir confirmation que vos données sont traitées et en recevoir une copie.</span>
+            <section>
+                <h2>Responsable du traitement</h2>
+                <div class="info-block">
+                    <p><strong>Redouane Saraoui</strong>, entrepreneur individuel (r.saraoui)</p>
+                    <p><strong>E-mail :</strong> <a href="mailto:redouane@saraoui.fr">redouane@saraoui.fr</a></p>
                 </div>
-                <div class="right-card">
-                    <strong>Droit de rectification (art. 16)</strong>
-                    <span>Demander la correction de données inexactes vous concernant.</span>
-                </div>
-                <div class="right-card">
-                    <strong>Droit à l'effacement (art. 17)</strong>
-                    <span>Demander la suppression de vos données (droit à l'oubli).</span>
-                </div>
-                <div class="right-card">
-                    <strong>Droit à la limitation (art. 18)</strong>
-                    <span>Demander la restriction du traitement dans certains cas.</span>
-                </div>
-                <div class="right-card">
-                    <strong>Droit à la portabilité (art. 20)</strong>
-                    <span>Recevoir vos données dans un format structuré et lisible par machine.</span>
-                </div>
-                <div class="right-card">
-                    <strong>Droit d'opposition (art. 21)</strong>
-                    <span>Vous opposer au traitement fondé sur l'intérêt légitime.</span>
-                </div>
-            </div>
-            <p style="margin-top:1.2rem;">Pour exercer ces droits, contactez : <a href="mailto:redouane@saraoui.fr">redouane@saraoui.fr</a>. Une réponse vous sera apportée dans un délai d'un mois (article 12 RGPD).</p>
-        </div>
+            </section>
 
-        <!-- 7. Réclamation -->
-        <div class="legal-section">
-            <h2>Droit de réclamation</h2>
-            <p>Si vous estimez que le traitement de vos données ne respecte pas le RGPD, vous avez le droit d'introduire une réclamation auprès de la <strong style="color:var(--text);">CNIL</strong> (Commission Nationale de l'Informatique et des Libertés) :</p>
-            <div class="info-block">
-                <p><strong>Site :</strong> <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">www.cnil.fr</a></p>
-                <p><strong>Téléphone :</strong> 01 53 73 22 22</p>
-                <p><strong>Adresse :</strong> 3 Place de Fontenoy — TSA 80715 — 75334 Paris Cedex 07</p>
-            </div>
-        </div>
+            <section>
+                <h2>Données collectées par le formulaire de contact</h2>
+                <p>Quand vous envoyez une demande, les informations suivantes sont enregistrées : prénom, nom, adresse e-mail, téléphone (facultatif), profil (particulier ou professionnel), type de besoin et message.</p>
+                <ul>
+                    <li><strong>Finalité :</strong> répondre à votre demande et, si vous le souhaitez, établir un devis.</li>
+                    <li><strong>Base légale :</strong> mesures précontractuelles prises à votre demande (article 6.1.b du RGPD).</li>
+                    <li><strong>Destinataire :</strong> Redouane Saraoui uniquement. Vos données ne sont ni vendues ni cédées.</li>
+                    <li><strong>Durée de conservation :</strong> 3 ans après notre dernier échange si aucune prestation n'est réalisée. Si une prestation a lieu, les données liées à la facturation sont conservées 10 ans (obligation comptable).</li>
+                </ul>
+            </section>
 
-        <!-- 8. Modifications -->
-        <div class="legal-section">
-            <h2>Modifications de cette politique</h2>
-            <p>Cette politique peut être mise à jour en cas d'évolution du site ou de la réglementation. La date de dernière mise à jour est indiquée en haut de page. En cas de modification substantielle, un avis sera affiché sur le site.</p>
-        </div>
+            <section>
+                <h2>Services tiers</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Service</th><th>Usage</th><th>Politique</th></tr></thead>
+                        <tbody>
+                            <tr><td>Supabase</td><td>Stockage des demandes envoyées par le formulaire de contact.</td><td><a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></td></tr>
+                            <tr><td>Google Fonts</td><td>Chargement des polices du site. Votre adresse IP est transmise aux serveurs de Google lors du chargement.</td><td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td></tr>
+                            <tr><td>Scaleway</td><td>Hébergement du site. Journaux techniques (adresse IP, pages consultées) à des fins de sécurité.</td><td><a href="https://www.scaleway.com/fr/politique-confidentialite/" target="_blank" rel="noopener">scaleway.com</a></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Aucun outil de publicité, de suivi ou de mesure d'audience n'est utilisé.</p>
+            </section>
 
-        <!-- 9. Liens -->
-        <div class="legal-section">
-            <h2>Documents liés</h2>
-            <ul>
-                <li><a href="mentions-legales.html">Mentions légales</a></li>
-            </ul>
+            <section>
+                <h2>Cookies et stockage local</h2>
+                <p>Ce site ne dépose aucun cookie. Il enregistre uniquement votre choix de thème (clair ou sombre) dans le stockage local de votre navigateur, sous la clé <code>theme</code>. Cette information reste sur votre appareil et n'est jamais envoyée à un serveur.</p>
+            </section>
+
+            <section>
+                <h2>Vos droits</h2>
+                <p>Conformément au RGPD, vous pouvez accéder à vos données, les faire rectifier ou supprimer, vous opposer à leur traitement, en limiter l'usage ou en demander une copie. Écrivez à <a href="mailto:redouane@saraoui.fr">redouane@saraoui.fr</a> : vous recevrez une réponse sous un mois.</p>
+                <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL : <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.</p>
+            </section>
+
+            <section>
+                <h2>Modifications</h2>
+                <p>Cette politique peut évoluer avec le site ou la réglementation. La date de dernière mise à jour figure en haut de la page.</p>
+            </section>
         </div>
     </main>
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <span>© <span id="year"></span> — Redouane</span>
-            <span>
-                <a href="mentions-legales.html" class="footer-legal-link">Mentions légales</a>
-                &nbsp;·&nbsp;
-                <a href="politique-confidentialite.html" class="footer-legal-link">Confidentialité</a>
+            <a href="index.html" class="brand brand-small">r<span class="brand-dot">.</span>saraoui</a>
+            <span>© <span id="year">2026</span> Redouane Saraoui, informaticien indépendant à Rouen</span>
+            <span class="footer-links">
+                <a href="mentions-legales.html">Mentions légales</a>
+                <a href="politique-confidentialite.html">Confidentialité</a>
             </span>
         </div>
     </footer>
-
-    <script src="script.js"></script>
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        function resetConsent() {
-            localStorage.removeItem('cookie_consent');
-            alert('Vos préférences ont été réinitialisées. Rechargez la page d\'accueil pour revoir la bannière.');
-        }
-    </script>
+    <script src="script.js?v=7"></script>
 </body>
 </html>

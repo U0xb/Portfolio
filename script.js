@@ -1,158 +1,163 @@
-// ========================================
-// UTILITIES
-// ========================================
-
-const selectAll = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
-const select = (sel, ctx = document) => ctx.querySelector(sel);
-// ========================================
-// SET CURRENT YEAR
-// ========================================
-
-document.addEventListener('DOMContentLoaded', () => {
-  const y = document.getElementById('year');
-  if (y) y.textContent = new Date().getFullYear();
-  
-  // Initialiser le thème
-  initTheme();
-});
-
-// ========================================
-// THÈME CLAIR/SOMBRE
-// ========================================
-
-const sunIcon = `<svg fill="currentColor" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <circle cx="12" cy="12" r="4"/>
-  <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-</svg>`;
-
-const moonIcon = `<svg fill="currentColor" viewBox="0 0 24 24">
-  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>`;
-
-function initTheme() {
-  const savedTheme = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const theme = savedTheme || (prefersDark ? 'dark' : 'light');
-
-  document.documentElement.setAttribute('data-theme', theme);
-
-  const themeToggle = document.createElement('button');
-  themeToggle.className = 'theme-toggle';
-  themeToggle.setAttribute('aria-label', 'Changer de thème');
-  themeToggle.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
-  themeToggle.addEventListener('click', toggleTheme);
-
-  const nav = document.querySelector('.site-nav');
-  if (nav) nav.appendChild(themeToggle);
-}
-
-function toggleTheme() {
-  const current = document.documentElement.getAttribute('data-theme');
-  const next = current === 'dark' ? 'light' : 'dark';
-
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-
-  const toggle = document.querySelector('.theme-toggle');
-  if (toggle) toggle.innerHTML = next === 'dark' ? sunIcon : moonIcon;
-}
-
-// ========================================
-// REVEAL ON SCROLL
-// ========================================
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15 });
-
-selectAll('[data-reveal]').forEach((el) => observer.observe(el));
-
-// ========================================
-// SMOOTH SCROLL
-// ========================================
-
-selectAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener('click', (e) => {
-    const id = link.getAttribute('href');
-    if (!id || id === '#') return;
-    const target = document.querySelector(id);
-    if (!target) return;
-    e.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(() => { 
-      target.setAttribute('tabindex', '-1'); 
-      target.focus({ preventScroll: true }); 
-    }, 500);
-  });
-});
-
-
-// ========================================
-// ACTIVE NAV SECTION TRACKING
-// ========================================
+// ==========================================================================
+// r.saraoui · scripts du site
+// ==========================================================================
 
 (function () {
-  const sections = selectAll('section[id]');
-  const navLinks = selectAll('.site-nav a[href^="#"]');
-  let ticking = false;
+    'use strict';
 
-  function updateActiveNav() {
-    const trigger = window.scrollY + window.innerHeight * 0.4;
-    let active = null;
-    sections.forEach((section) => {
-      if (section.offsetTop <= trigger) active = section;
-    });
-    const activeId = active ? active.id : null;
-    navLinks.forEach((link) => {
-      link.classList.toggle('nav-active', link.getAttribute('href') === `#${activeId}`);
-    });
-  }
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+    const root = document.documentElement;
 
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => { updateActiveNav(); ticking = false; });
-      ticking = true;
+    // ---------- Année du pied de page ----------
+    const year = $('#year');
+    if (year) year.textContent = new Date().getFullYear();
+
+    // ---------- Thème clair / sombre ----------
+    const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const currentTheme = () => root.getAttribute('data-theme') || (darkQuery.matches ? 'dark' : 'light');
+
+    function updateToggleLabel() {
+        const btn = $('.theme-toggle');
+        if (!btn) return;
+        btn.setAttribute('aria-label', currentTheme() === 'dark' ? 'Passer au thème clair' : 'Passer au thème sombre');
     }
-  }, { passive: true });
 
-  updateActiveNav();
+    $$('.theme-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const next = currentTheme() === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) { /* stockage indisponible */ }
+            updateToggleLabel();
+        });
+    });
+    darkQuery.addEventListener?.('change', updateToggleLabel);
+    updateToggleLabel();
+
+    // ---------- Menu mobile ----------
+    const navToggle = $('.nav-toggle');
+    const nav = $('#site-nav');
+    if (navToggle && nav) {
+        const setOpen = (open) => {
+            nav.classList.toggle('is-open', open);
+            navToggle.setAttribute('aria-expanded', String(open));
+            navToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+        };
+        navToggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+        $$('a', nav).forEach((a) => a.addEventListener('click', () => setOpen(false)));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+        document.addEventListener('click', (e) => {
+            if (nav.classList.contains('is-open') && !nav.contains(e.target) && !navToggle.contains(e.target)) setOpen(false);
+        });
+    }
+
+    // ---------- Lien actif dans la navigation ----------
+    const navLinks = $$('.site-nav a[href^="#"]:not(.btn)');
+    const sections = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+    if ('IntersectionObserver' in window && sections.length) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id));
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        sections.forEach((s) => io.observe(s));
+    }
+
+    // ---------- Formulaire de contact ----------
+    const form = $('#contactForm');
+    if (!form) return;
+    const status = $('#formStatus');
+    const submitBtn = $('button[type="submit"]', form);
+    const FALLBACK = 'Vous pouvez aussi m\'écrire directement à redouane@saraoui.fr.';
+
+    function setStatus(msg, type) {
+        status.textContent = msg;
+        status.className = 'form-status' + (type ? ' is-' + type : '');
+    }
+
+    function validate() {
+        let firstInvalid = null;
+        $$('input, select, textarea', form).forEach((el) => {
+            if (el.name === 'site') return;
+            const ok = el.checkValidity();
+            el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+            if (!ok && !firstInvalid) firstInvalid = el;
+        });
+        return firstInvalid;
+    }
+
+    form.addEventListener('input', (e) => {
+        if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) {
+            e.target.setAttribute('aria-invalid', 'false');
+        }
+    });
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const invalid = validate();
+        if (invalid) {
+            const messages = {
+                prenom: 'Indiquez votre prénom.',
+                nom: 'Indiquez votre nom.',
+                email: 'Indiquez une adresse e-mail valide.',
+                besoin: 'Choisissez le type de besoin.',
+                message: 'Décrivez votre besoin en quelques mots (10 caractères minimum).',
+                consent: 'Cochez la case pour que je puisse vous répondre.'
+            };
+            setStatus(messages[invalid.name] || 'Vérifiez les champs du formulaire.', 'error');
+            invalid.focus();
+            return;
+        }
+
+        const data = new FormData(form);
+
+        // Piège à robots rempli : on fait comme si tout s'était bien passé
+        if (data.get('site')) {
+            form.reset();
+            setStatus('Merci, votre demande a bien été envoyée.', 'ok');
+            return;
+        }
+
+        const payload = {
+            prenom: String(data.get('prenom')).trim(),
+            nom: String(data.get('nom')).trim(),
+            email: String(data.get('email')).trim(),
+            telephone: String(data.get('telephone') || '').trim() || null,
+            profil: data.get('profil'),
+            besoin: data.get('besoin'),
+            message: String(data.get('message')).trim()
+        };
+
+        if (typeof SUPABASE_URL === 'undefined' || typeof SUPABASE_ANON_KEY === 'undefined') {
+            setStatus('L\'envoi est indisponible pour le moment. ' + FALLBACK, 'error');
+            return;
+        }
+
+        submitBtn.disabled = true;
+        setStatus('Envoi en cours…');
+
+        try {
+            const res = await fetch(SUPABASE_URL + '/rest/v1/demandes_devis', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': SUPABASE_ANON_KEY,
+                    'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+                    'Prefer': 'return=minimal'
+                },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            form.reset();
+            $$('[aria-invalid]', form).forEach((el) => el.removeAttribute('aria-invalid'));
+            setStatus('Merci, votre demande a bien été envoyée. Je vous réponds sous 48 heures.', 'ok');
+        } catch (err) {
+            console.error('Envoi du formulaire impossible :', err);
+            setStatus('Votre demande n\'a pas pu être envoyée. ' + FALLBACK, 'error');
+        } finally {
+            submitBtn.disabled = false;
+        }
+    });
 })();
-
-// ========================================
-// MOBILE NAV TOGGLE
-// ========================================
-
-const navToggle = select('.nav-toggle');
-const siteNav = select('.site-nav');
-
-if (navToggle && siteNav) {
-  function closeNav() {
-    siteNav.classList.remove('is-open');
-    navToggle.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
-
-  navToggle.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const isOpen = siteNav.classList.toggle('is-open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-  });
-
-  selectAll('.site-nav a').forEach((link) => {
-    link.addEventListener('click', () => { if (siteNav.classList.contains('is-open')) closeNav(); });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (siteNav.classList.contains('is-open') && !siteNav.contains(e.target) && !navToggle.contains(e.target)) closeNav();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && siteNav.classList.contains('is-open')) closeNav();
-  });
-}
