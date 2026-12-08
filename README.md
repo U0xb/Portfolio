@@ -37,7 +37,7 @@ Protections anti-abus : champ piège invisible, 5 demandes par adresse IP toutes
 1 accusé de réception par adresse e-mail et par heure, 30 accusés par heure au total.
 
 Copie de secours : chaque demande est aussi ajoutée à `devis-sauvegarde/demandes.jsonl`, dans un dossier
-placé à côté de celui du site sur le serveur (`/home/cpe0004089/devis-sauvegarde/`), donc hors du web et
+placé à la racine du compte sur le serveur (`/home/cpe0004089/devis-sauvegarde/`, hors de `public_html`), donc hors du web et
 jamais effacé par un déploiement. Une ligne JSON par demande, à consulter dans le gestionnaire de fichiers
 de cPanel si un e-mail n'arrive pas. Les demandes de plus de 180 jours sont effacées automatiquement
 (`SAUVEGARDE_JOURS`). La politique de confidentialité annonce 6 mois : garder les deux valeurs alignées.

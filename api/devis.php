@@ -36,9 +36,19 @@ const MAX_ACCUSES_PAR_EMAIL = 1;   // accusés de réception par adresse et par 
 const MAX_ACCUSES_TOTAL = 30;      // accusés de réception par heure, toutes adresses confondues
 
 // Copie de secours des demandes, au cas où un e-mail se perdrait.
-// Dossier placé à côté du dossier du site (donc hors du web, et pas effacé par
-// un déploiement) : /home/<compte>/devis-sauvegarde/demandes.jsonl
-const SAUVEGARDE_DIR = __DIR__ . '/../../devis-sauvegarde';
+// Dossier placé à la racine du compte d'hébergement, hors de public_html (donc
+// hors du web, et pas effacé par un déploiement) :
+// /home/<compte>/devis-sauvegarde/demandes.jsonl
+function sauvegarde_dir(): string
+{
+    $override = getenv('DEVIS_BACKUP_DIR');
+    if ($override) {
+        return $override;
+    }
+    $site = str_replace('\\', '/', dirname(__DIR__));
+    $pos = strpos($site, '/public_html');
+    return ($pos !== false ? substr($site, 0, $pos) : dirname($site)) . '/devis-sauvegarde';
+}
 const SAUVEGARDE_JOURS = 180;      // les demandes plus anciennes sont effacées automatiquement
 
 // ---------------------------------------------------------------------------
@@ -119,7 +129,7 @@ function hits(string $key, int $window): int
  */
 function save_copy(array $d): void
 {
-    $dir = getenv('DEVIS_BACKUP_DIR') ?: SAUVEGARDE_DIR;
+    $dir = sauvegarde_dir();
     if (!is_dir($dir) && !@mkdir($dir, 0700, true)) {
         error_log('[devis] copie de secours impossible : dossier non créé');
         return;
